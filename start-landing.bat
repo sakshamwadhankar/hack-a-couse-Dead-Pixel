@@ -4,7 +4,7 @@ echo Starting AQUASYNERGY Landing Page
 echo ========================================
 echo.
 
-cd frontend2\AQUASYNERGY-landing
+cd frontend2\jalrakshak-landing
 
 echo Installing dependencies...
 call npm install

@@ -157,28 +157,28 @@ function App() {
             <div className="app-nav-buttons">
               <button
                 className="app-nav-btn"
-                onClick={() => window.location.href = 'http://localhost:5176/'}
+                onClick={() => window.open('https://jalrakshak-collector.vercel.app', '_blank')}
               >
                 <span className="btn-icon">🗺️</span>
                 <span className="btn-text">Collector Dashboard</span>
               </button>
               <button
                 className="app-nav-btn"
-                onClick={() => window.location.href = 'http://localhost:5177/'}
+                onClick={() => window.open('https://jalrakshak-driver.vercel.app', '_blank')}
               >
                 <span className="btn-icon">🚛</span>
                 <span className="btn-text">Driver Portal</span>
               </button>
               <button
                 className="app-nav-btn"
-                onClick={() => window.location.href = 'http://localhost:5176/'}
+                onClick={() => window.open('https://jalrakshak-village.vercel.app', '_blank')}
               >
                 <span className="btn-icon">🏘️</span>
                 <span className="btn-text">Village Portal</span>
               </button>
               <button
                 className="app-nav-btn"
-                onClick={() => window.location.href = 'http://localhost:5176/'}
+                onClick={() => window.open('https://jalrakshak-analytics.vercel.app', '_blank')}
               >
                 <span className="btn-icon">📊</span>
                 <span className="btn-text">Analytics</span>
