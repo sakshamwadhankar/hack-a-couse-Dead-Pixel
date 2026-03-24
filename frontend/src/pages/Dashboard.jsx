@@ -97,36 +97,59 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gray-50">
+      <div className="flex items-center justify-center h-screen" style={{ background: '#0a0a0a' }}>
         <div className="text-center">
-          <Droplets size={48} className="mx-auto text-blue-600 animate-pulse mb-4" />
-          <div className="text-xl font-semibold text-gray-700">Loading Dashboard...</div>
+          <Droplets size={48} className="mx-auto animate-pulse mb-4" style={{ color: '#ff4444' }} />
+          <div className="text-xl font-semibold" style={{ color: 'white' }}>Loading Dashboard...</div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24">
-      <nav className="bg-blue-900 text-white shadow-lg">
+    <div className="min-h-screen pb-24" style={{ 
+      background: 'transparent',
+      position: 'relative',
+      zIndex: 1,
+      padding: 'var(--border-width)'
+    }}>
+      <nav style={{
+        background: 'rgba(0, 0, 0, 0.7)',
+        backdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(255,68,68,0.3)',
+        boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
+        borderRadius: '1.5rem',
+        margin: '1rem',
+        overflow: 'hidden'
+      }}>
         <div className="px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <Droplets size={32} className="text-blue-200" />
-              <h1 className="text-2xl font-bold">
-                💧 JalRakshak {district && `| 📍 ${district}`}
+              <Droplets size={32} style={{ color: '#ff4444', filter: 'drop-shadow(0 0 10px rgba(255,68,68,0.5))' }} />
+              <h1 style={{
+                fontSize: '1.5rem',
+                fontWeight: 700,
+                fontFamily: 'var(--font-heading)',
+                color: 'white',
+                textShadow: '0 0 20px rgba(255,68,68,0.3)'
+              }}>
+                <span style={{ color: '#ff4444' }}>💧</span> AQUASYNERGY {district && `| 📍 ${district}`}
               </h1>
             </div>
 
             <div className="text-right">
-              <div className="text-sm text-blue-200">Live System Time</div>
-              <div className="text-lg font-mono">{formatDateTime(currentTime)}</div>
+              <div className="text-sm" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)' }}>Live System Time</div>
+              <div className="text-lg font-mono" style={{ color: 'white' }}>{formatDateTime(currentTime)}</div>
             </div>
           </div>
         </div>
         {district && state && (
-          <div className="bg-blue-800 px-6 py-2">
-            <p className="text-sm text-blue-100 text-center">
+          <div style={{
+            background: 'rgba(255,68,68,0.1)',
+            borderTop: '1px solid rgba(255,68,68,0.3)',
+            padding: '0.5rem 1.5rem'
+          }}>
+            <p className="text-sm text-center" style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'var(--font-body)' }}>
               🌍 {district} District, {state} | {districtInfo?.normal_rainfall}mm Normal Rainfall
             </p>
           </div>
@@ -163,18 +186,39 @@ function Dashboard() {
         </div>
 
         <div className="text-center mb-6">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)' }}>
             Last Updated: {formatDateTime(currentTime)} • Auto-refresh every 30 seconds
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-lg p-4">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">
+            <div style={{
+              background: 'rgba(0, 0, 0, 0.7)',
+              backdropFilter: 'blur(20px)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              borderRadius: '1.5rem',
+              padding: '1.5rem',
+              boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
+              transition: 'all 0.3s ease'
+            }}>
+              <h3 style={{
+                fontSize: '1.25rem',
+                fontWeight: 600,
+                marginBottom: '1rem',
+                color: 'white',
+                fontFamily: 'var(--font-heading)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em'
+              }}>
                 {district ? `${district} District` : 'All India'} - Village Water Stress Map
               </h3>
-              <div className="h-[600px] rounded-lg overflow-hidden border-2 border-gray-200">
+              <div style={{
+                height: '600px',
+                borderRadius: '0.75rem',
+                overflow: 'hidden',
+                border: '1px solid rgba(255, 255, 255, 0.1)'
+              }}>
                 <VillageMap 
                   villages={villages} 
                   tankers={tankers}

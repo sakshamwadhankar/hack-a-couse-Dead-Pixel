@@ -1,6 +1,6 @@
 {
-  "name": "JalRakshak Driver",
-  "short_name": "JalRakshak",
+  "name": "AquaSynergy Driver",
+  "short_name": "AquaSynergy",
   "description": "Water Tanker Driver App",
   "start_url": "/",
   "display": "standalone",

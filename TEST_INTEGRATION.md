@@ -1,4 +1,4 @@
-# JalRakshak Landing Page Integration Test
+# AQUASYNERGY Landing Page Integration Test
 
 ## ✅ Git Problem FIXED!
 - Twilio credentials removed from history
@@ -14,7 +14,7 @@ py -m uvicorn main:app --host 0.0.0.0 --reload --port 8000
 ```
 **Expected:** Backend running on http://localhost:8000
 
-### Step 2: Start JalRakshak Frontend (Terminal 2)
+### Step 2: Start AQUASYNERGY Frontend (Terminal 2)
 ```bash
 cd frontend
 npm run dev
@@ -30,7 +30,7 @@ npm run dev
 
 ### Step 4: Start Landing Page (Terminal 4)
 ```bash
-cd frontend2/jalrakshak-landing
+cd frontend2/AQUASYNERGY-landing
 npm install  # First time only
 npm run dev
 ```
@@ -78,9 +78,9 @@ Open browser: **http://localhost:3000**
 ## 🐛 Common Issues
 
 ### Issue 1: "Cannot GET /" on landing page
-**Solution:** Make sure you're in `frontend2/jalrakshak-landing` folder
+**Solution:** Make sure you're in `frontend2/AQUASYNERGY-landing` folder
 ```bash
-cd frontend2/jalrakshak-landing
+cd frontend2/AQUASYNERGY-landing
 npm install
 npm run dev
 ```

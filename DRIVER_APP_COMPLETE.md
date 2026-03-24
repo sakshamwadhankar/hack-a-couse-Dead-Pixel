@@ -1,4 +1,4 @@
-# ✅ JalRakshak Driver PWA App - COMPLETE!
+# ✅ AQUASYNERGY Driver PWA App - COMPLETE!
 
 ## 🎉 What's Been Built
 
@@ -193,7 +193,7 @@ npm run dev -- --port 5174
 ## 🏗️ Architecture
 
 ```
-JalRakshak System
+AQUASYNERGY System
 │
 ├── Backend (FastAPI + SQLite)
 │   ├── Driver Auth (OTP-based)
@@ -347,6 +347,6 @@ This system is **100% demo-ready** for judges:
 
 ---
 
-**Built with ❤️ for JalRakshak | Hack A Cause 2025**
+**Built with ❤️ for AQUASYNERGY | Hack A Cause 2025**
 
 **Team: Dead Pixel**

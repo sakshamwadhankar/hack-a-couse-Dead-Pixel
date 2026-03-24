@@ -1,4 +1,4 @@
-# 📱 Install JalRakshak Driver App on Android
+# 📱 Install AQUASYNERGY Driver App on Android
 
 ## What is a PWA (Progressive Web App)?
 
@@ -45,7 +45,7 @@ The app will be accessible at: `http://192.168.1.5:5174` (replace with your IP)
 
 ### Step 4: Use the App
 
-- Tap the JalRakshak icon on your home screen
+- Tap the AQUASYNERGY icon on your home screen
 - Opens fullscreen like a native app
 - Works even when browser is closed
 - Get notifications for new assignments
@@ -80,7 +80,7 @@ For actual deployment:
    - Firebase: `firebase deploy`
 
 3. **Get HTTPS URL:**
-   - Example: `https://jalrakshak-driver.vercel.app`
+   - Example: `https://AQUASYNERGY-driver.vercel.app`
 
 4. **Install on any Android phone:**
    - Open URL in Chrome
@@ -146,7 +146,7 @@ If you need to reset and reseed the database:
 
 ```bash
 cd backend
-Remove-Item jalrakshak.db -Force
+Remove-Item AQUASYNERGY.db -Force
 python seed_data.py
 ```
 
@@ -178,4 +178,4 @@ For issues or questions:
 
 ---
 
-**Built with ❤️ for JalRakshak | Hack A Cause 2025**
+**Built with ❤️ for AQUASYNERGY | Hack A Cause 2025**

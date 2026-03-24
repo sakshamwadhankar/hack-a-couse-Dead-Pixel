@@ -1,10 +1,10 @@
-# 💧 JalRakshak
+# 💧 AQUASYNERGY
 
 ### AI-Powered Drought Warning & Smart Tanker Management System for ALL INDIA
 
 **Problem:** Every summer, multiple states across India face severe drought. Tanker allocation is manual, corrupt, and reactive - help arrives too late.
 
-**Solution:** JalRakshak predicts drought stress before crisis hits and auto-allocates tankers intelligently using real-time data and AI algorithms. Now supports ALL INDIAN DISTRICTS!
+**Solution:** AQUASYNERGY predicts drought stress before crisis hits and auto-allocates tankers intelligently using real-time data and AI algorithms. Now supports ALL INDIAN DISTRICTS!
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## 📊 Real Data Sources
 
-**JalRakshak uses REAL 2024 government data** - not dummy data!
+**AQUASYNERGY uses REAL 2024 government data** - not dummy data!
 
 ### Rainfall Data
 - **Source**: India Meteorological Department (IMD), Pune
@@ -298,4 +298,4 @@ MIT License - Feel free to use this for social good!
 
 ---
 
-**JalRakshak** - Because every drop counts, and every village matters. 💧
+**AQUASYNERGY** - Because every drop counts, and every village matters. 💧

@@ -16,8 +16,8 @@
       i.crossOrigin === "use-credentials"
         ? (r.credentials = "include")
         : i.crossOrigin === "anonymous"
-        ? (r.credentials = "omit")
-        : (r.credentials = "same-origin"),
+          ? (r.credentials = "omit")
+          : (r.credentials = "same-origin"),
       r
     );
   }
@@ -39,7 +39,7 @@
 }
 const Z = {},
   mt = [],
-  je = () => {},
+  je = () => { },
   ei = () => !1,
   fn = (e) =>
     e.charCodeAt(0) === 111 &&
@@ -103,12 +103,12 @@ const pn = () =>
     typeof globalThis < "u"
       ? globalThis
       : typeof self < "u"
-      ? self
-      : typeof window < "u"
-      ? window
-      : typeof global < "u"
-      ? global
-      : {});
+        ? self
+        : typeof window < "u"
+          ? window
+          : typeof global < "u"
+            ? global
+            : {});
 function Le(e) {
   if (F(e)) {
     const t = {};
@@ -150,7 +150,7 @@ function he(e) {
   return t.trim();
 }
 const Ar =
-    "itemscope,allowfullscreen,formnovalidate,ismap,nomodule,novalidate,readonly",
+  "itemscope,allowfullscreen,formnovalidate,ismap,nomodule,novalidate,readonly",
   Sr = Qn(Ar);
 function li(e) {
   return !!e || e === "";
@@ -160,29 +160,29 @@ const ci = (e) => !!(e && e.__v_isRef === !0),
     ne(e)
       ? e
       : e == null
-      ? ""
-      : F(e) || (Y(e) && (e.toString === si || !U(e.toString)))
-      ? ci(e)
-        ? ee(e.value)
-        : JSON.stringify(e, ai, 2)
-      : String(e),
+        ? ""
+        : F(e) || (Y(e) && (e.toString === si || !U(e.toString)))
+          ? ci(e)
+            ? ee(e.value)
+            : JSON.stringify(e, ai, 2)
+          : String(e),
   ai = (e, t) =>
     ci(t)
       ? ai(e, t.value)
       : vt(t)
-      ? {
+        ? {
           [`Map(${t.size})`]: [...t.entries()].reduce(
             (n, [s, i], r) => ((n[En(s, r) + " =>"] = i), n),
             {}
           ),
         }
-      : ti(t)
-      ? { [`Set(${t.size})`]: [...t.values()].map((n) => En(n)) }
-      : Je(t)
-      ? En(t)
-      : Y(t) && !F(t) && !ii(t)
-      ? String(t)
-      : t,
+        : ti(t)
+          ? { [`Set(${t.size})`]: [...t.values()].map((n) => En(n)) }
+          : Je(t)
+            ? En(t)
+            : Y(t) && !F(t) && !ii(t)
+              ? String(t)
+              : t,
   En = (e, t = "") => {
     var n;
     return Je(e) ? `Symbol(${(n = e.description) != null ? n : t})` : e;
@@ -314,8 +314,8 @@ class ui {
     this.flags & 64
       ? In.add(this)
       : this.scheduler
-      ? this.scheduler()
-      : this.runIfDirty();
+        ? this.scheduler()
+        : this.runIfDirty();
   }
   runIfDirty() {
     Fn(this) && this.run();
@@ -341,15 +341,15 @@ function Gn() {
   if (--fi > 0) return;
   if (jt) {
     let t = jt;
-    for (jt = void 0; t; ) {
+    for (jt = void 0; t;) {
       const n = t.next;
       (t.next = void 0), (t.flags &= -9), (t = n);
     }
   }
   let e;
-  for (; Ot; ) {
+  for (; Ot;) {
     let t = Ot;
-    for (Ot = void 0; t; ) {
+    for (Ot = void 0; t;) {
       const n = t.next;
       if (((t.next = void 0), (t.flags &= -9), t.flags & 1))
         try {
@@ -372,7 +372,7 @@ function pi(e) {
   let t,
     n = e.depsTail,
     s = n;
-  for (; s; ) {
+  for (; s;) {
     const i = s.prevDep;
     s.version === -1 ? (s === n && (n = i), es(s), Ir(s)) : (t = s),
       (s.dep.activeLink = s.prevActiveLink),
@@ -395,7 +395,7 @@ function gi(e) {
     (e.flags & 4 && !(e.flags & 16)) ||
     ((e.flags &= -17), e.globalVersion === Ut) ||
     ((e.globalVersion = Ut),
-    !e.isSSR && e.flags & 128 && ((!e.deps && !e._dirty) || !Fn(e)))
+      !e.isSSR && e.flags & 128 && ((!e.deps && !e._dirty) || !Fn(e)))
   )
     return;
   e.flags |= 2;
@@ -418,8 +418,8 @@ function es(e, t = !1) {
   const { dep: n, prevSub: s, nextSub: i } = e;
   if (
     (s && ((s.nextSub = i), (e.prevSub = void 0)),
-    i && ((i.prevSub = s), (e.nextSub = void 0)),
-    n.subs === e && ((n.subs = s), !s && n.computed))
+      i && ((i.prevSub = s), (e.nextSub = void 0)),
+      n.subs === e && ((n.subs = s), !s && n.computed))
   ) {
     n.computed.flags &= -5;
     for (let r = n.computed.deps; r; r = r.nextDep) es(r, !0);
@@ -463,7 +463,7 @@ class kr {
         this.nextSub =
         this.prevSub =
         this.prevActiveLink =
-          void 0);
+        void 0);
   }
 }
 class ts {
@@ -556,7 +556,7 @@ function Be(e, t, n, s, i, r) {
       });
     } else
       switch (
-        ((n !== void 0 || o.has(void 0)) && l(o.get(n)), f && l(o.get(Bt)), t)
+      ((n !== void 0 || o.has(void 0)) && l(o.get(n)), f && l(o.get(Bt)), t)
       ) {
         case "add":
           c ? f && l(o.get("length")) : (l(o.get(ft)), vt(e) && l(o.get(Un)));
@@ -667,8 +667,8 @@ function kn(e, t, n) {
     i = s[t]();
   return (
     s !== e &&
-      !Ae(e) &&
-      ((i._next = i.next),
+    !Ae(e) &&
+    ((i._next = i.next),
       (i.next = () => {
         const r = i._next();
         return r.done || (r.value = n(r.value)), r;
@@ -689,12 +689,12 @@ function He(e, t, n, s, i, r) {
   o !== e &&
     (l
       ? (f = function (h, p) {
-          return n.call(this, ie(h), p, e);
-        })
+        return n.call(this, ie(h), p, e);
+      })
       : n.length > 2 &&
-        (f = function (h, p) {
-          return n.call(this, h, p, e);
-        }));
+      (f = function (h, p) {
+        return n.call(this, h, p, e);
+      }));
   const u = c.call(o, f, s);
   return l && i ? i(u) : u;
 }
@@ -703,14 +703,14 @@ function As(e, t, n, s) {
   let r = n;
   return (
     i !== e &&
-      (Ae(e)
-        ? n.length > 3 &&
-          (r = function (o, l, c) {
-            return n.call(this, o, l, c, e);
-          })
-        : (r = function (o, l, c) {
-            return n.call(this, o, ie(l), c, e);
-          })),
+    (Ae(e)
+      ? n.length > 3 &&
+      (r = function (o, l, c) {
+        return n.call(this, o, l, c, e);
+      })
+      : (r = function (o, l, c) {
+        return n.call(this, o, ie(l), c, e);
+      })),
     i[t](r, ...s)
   );
 }
@@ -891,47 +891,47 @@ function Hr(e, t) {
       n,
       e
         ? {
-            add: Yt("add"),
-            set: Yt("set"),
-            delete: Yt("delete"),
-            clear: Yt("clear"),
-          }
+          add: Yt("add"),
+          set: Yt("set"),
+          delete: Yt("delete"),
+          clear: Yt("clear"),
+        }
         : {
-            add(i) {
-              !t && !Ae(i) && !et(i) && (i = J(i));
-              const r = J(this);
-              return (
-                Zt(r).has.call(r, i) || (r.add(i), Be(r, "add", i, i)), this
-              );
-            },
-            set(i, r) {
-              !t && !Ae(r) && !et(r) && (r = J(r));
-              const o = J(this),
-                { has: l, get: c } = Zt(o);
-              let f = l.call(o, i);
-              f || ((i = J(i)), (f = l.call(o, i)));
-              const u = c.call(o, i);
-              return (
-                o.set(i, r),
-                f ? Ye(r, u) && Be(o, "set", i, r) : Be(o, "add", i, r),
-                this
-              );
-            },
-            delete(i) {
-              const r = J(this),
-                { has: o, get: l } = Zt(r);
-              let c = o.call(r, i);
-              c || ((i = J(i)), (c = o.call(r, i))), l && l.call(r, i);
-              const f = r.delete(i);
-              return c && Be(r, "delete", i, void 0), f;
-            },
-            clear() {
-              const i = J(this),
-                r = i.size !== 0,
-                o = i.clear();
-              return r && Be(i, "clear", void 0, void 0), o;
-            },
-          }
+          add(i) {
+            !t && !Ae(i) && !et(i) && (i = J(i));
+            const r = J(this);
+            return (
+              Zt(r).has.call(r, i) || (r.add(i), Be(r, "add", i, i)), this
+            );
+          },
+          set(i, r) {
+            !t && !Ae(r) && !et(r) && (r = J(r));
+            const o = J(this),
+              { has: l, get: c } = Zt(o);
+            let f = l.call(o, i);
+            f || ((i = J(i)), (f = l.call(o, i)));
+            const u = c.call(o, i);
+            return (
+              o.set(i, r),
+              f ? Ye(r, u) && Be(o, "set", i, r) : Be(o, "add", i, r),
+              this
+            );
+          },
+          delete(i) {
+            const r = J(this),
+              { has: o, get: l } = Zt(r);
+            let c = o.call(r, i);
+            c || ((i = J(i)), (c = o.call(r, i))), l && l.call(r, i);
+            const f = r.delete(i);
+            return c && Be(r, "delete", i, void 0), f;
+          },
+          clear() {
+            const i = J(this),
+              r = i.size !== 0,
+              o = i.clear();
+            return r && Be(i, "clear", void 0, void 0), o;
+          },
+        }
     ),
     ["keys", "values", "entries", Symbol.iterator].forEach((i) => {
       n[i] = Fr(i, e, t);
@@ -945,10 +945,10 @@ function ns(e, t) {
     i === "__v_isReactive"
       ? !e
       : i === "__v_isReadonly"
-      ? e
-      : i === "__v_raw"
-      ? s
-      : Reflect.get(V(n, i) && i in s ? n : s, i, r);
+        ? e
+        : i === "__v_raw"
+          ? s
+          : Reflect.get(V(n, i) && i in s ? n : s, i, r);
 }
 const Ur = { get: ns(!1, !1) },
   Br = { get: ns(!1, !0) },
@@ -1041,7 +1041,7 @@ class Qr {
       s = this.__v_isShallow || Ae(t) || et(t);
     (t = s ? t : J(t)),
       Ye(t, n) &&
-        ((this._rawValue = t),
+      ((this._rawValue = t),
         (this._value = s ? t : ie(t)),
         this.dep.trigger());
   }
@@ -1102,13 +1102,13 @@ function Yr(e, t = !1, n = ct) {
 }
 function Gr(e, t, n = Z) {
   const {
-      immediate: s,
-      deep: i,
-      once: r,
-      scheduler: o,
-      augmentJob: l,
-      call: c,
-    } = n,
+    immediate: s,
+    deep: i,
+    once: r,
+    scheduler: o,
+    augmentJob: l,
+    call: c,
+  } = n,
     f = (L) => (i ? L : Ae(L) || i === !1 || i === 0 ? Ze(L, 1) : Ze(L));
   let u,
     h,
@@ -1120,38 +1120,38 @@ function Gr(e, t, n = Z) {
     (le(e)
       ? ((h = () => e.value), (_ = Ae(e)))
       : bt(e)
-      ? ((h = () => f(e)), (_ = !0))
-      : F(e)
-      ? ((A = !0),
-        (_ = e.some((L) => bt(L) || Ae(L))),
-        (h = () =>
-          e.map((L) => {
-            if (le(L)) return L.value;
-            if (bt(L)) return f(L);
-            if (U(L)) return c ? c(L, 2) : L();
-          })))
-      : U(e)
-      ? t
-        ? (h = c ? () => c(e, 2) : e)
-        : (h = () => {
-            if (p) {
-              $e();
-              try {
-                p();
-              } finally {
-                qe();
-              }
-            }
-            const L = ct;
-            ct = u;
-            try {
-              return c ? c(e, 3, [w]) : e(w);
-            } finally {
-              ct = L;
-            }
-          })
-      : (h = je),
-    t && i)
+        ? ((h = () => f(e)), (_ = !0))
+        : F(e)
+          ? ((A = !0),
+            (_ = e.some((L) => bt(L) || Ae(L))),
+            (h = () =>
+              e.map((L) => {
+                if (le(L)) return L.value;
+                if (bt(L)) return f(L);
+                if (U(L)) return c ? c(L, 2) : L();
+              })))
+          : U(e)
+            ? t
+              ? (h = c ? () => c(e, 2) : e)
+              : (h = () => {
+                if (p) {
+                  $e();
+                  try {
+                    p();
+                  } finally {
+                    qe();
+                  }
+                }
+                const L = ct;
+                ct = u;
+                try {
+                  return c ? c(e, 3, [w]) : e(w);
+                } finally {
+                  ct = L;
+                }
+              })
+            : (h = je),
+      t && i)
   ) {
     const L = h,
       se = i === !0 ? 1 / 0 : i;
@@ -1243,10 +1243,10 @@ function De(e, t, n, s) {
     const i = Jt(e, t, n, s);
     return (
       i &&
-        ni(i) &&
-        i.catch((r) => {
-          mn(r, t, n);
-        }),
+      ni(i) &&
+      i.catch((r) => {
+        mn(r, t, n);
+      }),
       i
     );
   }
@@ -1264,7 +1264,7 @@ function mn(e, t, n, s = !0) {
     let l = t.parent;
     const c = t.proxy,
       f = `https://vuejs.org/error-reference/#runtime-${n}`;
-    for (; l; ) {
+    for (; l;) {
       const u = l.ec;
       if (u) {
         for (let h = 0; h < u.length; h++) if (u[h](e, c, f) === !1) return;
@@ -1296,7 +1296,7 @@ function Ei(e) {
 function to(e) {
   let t = Me + 1,
     n = fe.length;
-  for (; t < n; ) {
+  for (; t < n;) {
     const s = (t + n) >>> 1,
       i = fe[s],
       r = $t(i);
@@ -1320,8 +1320,8 @@ function no(e) {
   F(e)
     ? wt.push(...e)
     : Ke && e.id === -1
-    ? Ke.splice(gt + 1, 0, e)
-    : e.flags & 1 || (wt.push(e), (e.flags |= 1)),
+      ? Ke.splice(gt + 1, 0, e)
+      : e.flags & 1 || (wt.push(e), (e.flags |= 1)),
     Ii();
 }
 function Ss(e, t, n = Me + 1) {
@@ -1359,8 +1359,8 @@ function Ti(e) {
       t &&
         !(t.flags & 8) &&
         (t.flags & 4 && (t.flags &= -2),
-        Jt(t, t.i, t.i ? 15 : 14),
-        t.flags & 4 || (t.flags &= -2));
+          Jt(t, t.i, t.i ? 15 : 14),
+          t.flags & 4 || (t.flags &= -2));
     }
   } finally {
     for (; Me < fe.length; Me++) {
@@ -1412,9 +1412,9 @@ function ls(e, t) {
   e.shapeFlag & 6 && e.component
     ? ((e.transition = t), ls(e.component.subTree, t))
     : e.shapeFlag & 128
-    ? ((e.ssContent.transition = t.clone(e.ssContent)),
-      (e.ssFallback.transition = t.clone(e.ssFallback)))
-    : (e.transition = t);
+      ? ((e.ssContent.transition = t.clone(e.ssContent)),
+        (e.ssFallback.transition = t.clone(e.ssFallback)))
+      : (e.transition = t);
 }
 function oo() {
   const e = tr();
@@ -1502,7 +1502,7 @@ function Oi(e, t, n = de) {
     e.__wdc ||
     (e.__wdc = () => {
       let i = n;
-      for (; i; ) {
+      for (; i;) {
         if (i.isDeactivated) return;
         i = i.parent;
       }
@@ -1510,7 +1510,7 @@ function Oi(e, t, n = de) {
     });
   if ((vn(t, s, n), n)) {
     let i = n.parent;
-    for (; i && i.parent; )
+    for (; i && i.parent;)
       Mi(i.parent.vnode) && ao(s, t, n, i), (i = i.parent);
   }
 }
@@ -1535,7 +1535,7 @@ function vn(e, t, n = de, s = !1) {
   }
 }
 const Ve =
-    (e) =>
+  (e) =>
     (t, n = de) => {
       (!Nt || e === "sp") && vn(e, (...s) => t(...s), n);
     },
@@ -1680,10 +1680,10 @@ const qn = (e) => (e ? (nr(e) ? hs(e) : qn(e.parent)) : null),
       return Rn(i, t)
         ? ((i[t] = n), !0)
         : s !== Z && V(s, t)
-        ? ((s[t] = n), !0)
-        : V(e.props, t) || (t[0] === "$" && t.slice(1) in e)
-        ? !1
-        : ((r[t] = n), !0);
+          ? ((s[t] = n), !0)
+          : V(e.props, t) || (t[0] === "$" && t.slice(1) in e)
+            ? !1
+            : ((r[t] = n), !0);
     },
     has(
       {
@@ -1793,18 +1793,18 @@ function _o(e) {
   }
   if (
     (ae(uo, h),
-    ae(ge, p),
-    ae(fo, w),
-    ae(ho, _),
-    ae(lo, A),
-    ae(co, j),
-    ae(vo, Qe),
-    ae(mo, Xe),
-    ae(go, Ee),
-    ae(Fe, H),
-    ae(cs, L),
-    ae(po, zt),
-    F(st))
+      ae(ge, p),
+      ae(fo, w),
+      ae(ho, _),
+      ae(lo, A),
+      ae(co, j),
+      ae(vo, Qe),
+      ae(mo, Xe),
+      ae(go, Ee),
+      ae(Fe, H),
+      ae(cs, L),
+      ae(po, zt),
+      F(st))
   )
     if (st.length) {
       const G = e.exposed || (e.exposed = {});
@@ -1834,11 +1834,11 @@ function yo(e, t, n = je) {
       : (r = Ft(i)),
       le(r)
         ? Object.defineProperty(t, s, {
-            enumerable: !0,
-            configurable: !0,
-            get: () => r.value,
-            set: (o) => (r.value = o),
-          })
+          enumerable: !0,
+          configurable: !0,
+          get: () => r.value,
+          set: (o) => (r.value = o),
+        })
         : (t[s] = r);
   }
 }
@@ -1872,8 +1872,8 @@ function Di(e) {
     l
       ? (c = l)
       : !i.length && !n && !s
-      ? (c = t)
-      : ((c = {}), i.length && i.forEach((f) => an(c, f, o, !0)), an(c, t, o)),
+        ? (c = t)
+        : ((c = {}), i.length && i.forEach((f) => an(c, f, o, !0)), an(c, t, o)),
     Y(t) && r.set(t, c),
     c
   );
@@ -1918,11 +1918,11 @@ function ks(e, t) {
   return t
     ? e
       ? function () {
-          return pe(
-            U(e) ? e.call(this, this) : e,
-            U(t) ? t.call(this, this) : t
-          );
-        }
+        return pe(
+          U(e) ? e.call(this, this) : e,
+          U(t) ? t.call(this, this) : t
+        );
+      }
       : t
     : e;
 }
@@ -1997,13 +1997,13 @@ function Eo(e, t) {
       get config() {
         return r.config;
       },
-      set config(u) {},
+      set config(u) { },
       use(u, ...h) {
         return (
           o.has(u) ||
-            (u && U(u.install)
-              ? (o.add(u), u.install(f, ...h))
-              : U(u) && (o.add(u), u(f, ...h))),
+          (u && U(u.install)
+            ? (o.add(u), u.install(f, ...h))
+            : U(u) && (o.add(u), u(f, ...h))),
           f
         );
       },
@@ -2036,8 +2036,8 @@ function Eo(e, t) {
       unmount() {
         c &&
           (De(l, f._instance, 16),
-          e(null, f._container),
-          delete f._container.__vue_app__);
+            e(null, f._container),
+            delete f._container.__vue_app__);
       },
       provide(u, h) {
         return (r.provides[u] = h), f;
@@ -2069,10 +2069,10 @@ function Ft(e, t, n = !1) {
     let i = yt
       ? yt._context.provides
       : s
-      ? s.parent == null || s.ce
-        ? s.vnode.appContext && s.vnode.appContext.provides
-        : s.parent.provides
-      : void 0;
+        ? s.parent == null || s.ce
+          ? s.vnode.appContext && s.vnode.appContext.provides
+          : s.parent.provides
+        : void 0;
     if (i && e in i) return i[e];
     if (arguments.length > 1) return n && U(t) ? t.call(s && s.proxy) : t;
   }
@@ -2090,10 +2090,10 @@ function Io(e, t, n, s = !1) {
 }
 function ko(e, t, n, s) {
   const {
-      props: i,
-      attrs: r,
-      vnode: { patchFlag: o },
-    } = e,
+    props: i,
+    attrs: r,
+    vnode: { patchFlag: o },
+  } = e,
     l = J(i),
     [c] = e.propsOptions;
   let f = !1;
@@ -2120,8 +2120,8 @@ function ko(e, t, n, s) {
       (!t || (!V(t, h) && ((u = ht(h)) === h || !V(t, u)))) &&
         (c
           ? n &&
-            (n[h] !== void 0 || n[u] !== void 0) &&
-            (i[h] = Vn(c, l, h, void 0, e, !0))
+          (n[h] !== void 0 || n[u] !== void 0) &&
+          (i[h] = Vn(c, l, h, void 0, e, !0))
           : delete i[h]);
     if (r !== l) for (const h in r) (!t || !V(t, h)) && (delete r[h], (f = !0));
   }
@@ -2141,7 +2141,7 @@ function qi(e, t, n, s) {
           ? (n[u] = f)
           : ((l || (l = {}))[u] = f)
         : bn(e.emitsOptions, c) ||
-          ((!(c in s) || f !== s[c]) && ((s[c] = f), (o = !0)));
+        ((!(c in s) || f !== s[c]) && ((s[c] = f), (o = !0)));
     }
   if (r) {
     const c = J(n),
@@ -2283,19 +2283,19 @@ function jo(e, t) {
   const n = pn();
   n.__VUE__ = !0;
   const {
-      insert: s,
-      remove: i,
-      patchProp: r,
-      createElement: o,
-      createText: l,
-      createComment: c,
-      setText: f,
-      setElementText: u,
-      parentNode: h,
-      nextSibling: p,
-      setScopeId: w = je,
-      insertStaticContent: _,
-    } = e,
+    insert: s,
+    remove: i,
+    patchProp: r,
+    createElement: o,
+    createText: l,
+    createComment: c,
+    setText: f,
+    setElementText: u,
+    parentNode: h,
+    nextSibling: p,
+    setScopeId: w = je,
+    insertStaticContent: _,
+  } = e,
     A = (
       a,
       d,
@@ -2328,8 +2328,8 @@ function jo(e, t) {
           T & 1
             ? se(a, d, g, y, v, b, E, C, S)
             : T & 6
-            ? Qt(a, d, g, y, v, b, E, C, S)
-            : (T & 64 || T & 128) && x.process(a, d, g, y, v, b, E, C, S, Et);
+              ? Qt(a, d, g, y, v, b, E, C, S)
+              : (T & 64 || T & 128) && x.process(a, d, g, y, v, b, E, C, S, Et);
       }
       M != null && v
         ? Lt(M, a && a.ref, b, d || a, !d)
@@ -2350,12 +2350,12 @@ function jo(e, t) {
     },
     X = ({ el: a, anchor: d }, g, y) => {
       let v;
-      for (; a && a !== d; ) (v = p(a)), s(a, g, y), (a = v);
+      for (; a && a !== d;) (v = p(a)), s(a, g, y), (a = v);
       s(d, g, y);
     },
     L = ({ el: a, anchor: d }) => {
       let g;
-      for (; a && a !== d; ) (g = p(a)), i(a), (a = g);
+      for (; a && a !== d;) (g = p(a)), i(a), (a = g);
       i(d);
     },
     se = (a, d, g, y, v, b, E, C, S) => {
@@ -2367,12 +2367,12 @@ function jo(e, t) {
       const { props: M, shapeFlag: T, transition: P, dirs: D } = a;
       if (
         ((S = a.el = o(a.type, b, M && M.is, M)),
-        T & 8
-          ? u(S, a.children)
-          : T & 16 && Qe(a.children, S, null, y, v, Pn(a, b), E, C),
-        D && ot(a, null, y, "created"),
-        Ee(S, a, a.scopeId, E, y),
-        M)
+          T & 8
+            ? u(S, a.children)
+            : T & 16 && Qe(a.children, S, null, y, v, Pn(a, b), E, C),
+          D && ot(a, null, y, "created"),
+          Ee(S, a, a.scopeId, E, y),
+          M)
       ) {
         for (const K in M) K !== "value" && !Mt(K) && r(S, K, null, M[K], b, y);
         "value" in M && r(S, "value", null, M.value, b),
@@ -2383,9 +2383,9 @@ function jo(e, t) {
       B && P.beforeEnter(S),
         s(S, d, g),
         ((x = M && M.onVnodeMounted) || B || D) &&
-          ye(() => {
-            x && Pe(x, y, a), B && P.enter(S), D && ot(a, null, y, "mounted");
-          }, v);
+        ye(() => {
+          x && Pe(x, y, a), B && P.enter(S), D && ot(a, null, y, "mounted");
+        }, v);
     },
     Ee = (a, d, g, y, v) => {
       if ((g && w(a, g), y)) for (let b = 0; b < y.length; b++) w(a, y[b]);
@@ -2415,22 +2415,22 @@ function jo(e, t) {
       let D;
       if (
         (g && lt(g, !1),
-        (D = P.onVnodeBeforeUpdate) && Pe(D, g, d, a),
-        M && ot(d, a, g, "beforeUpdate"),
-        g && lt(g, !0),
-        ((T.innerHTML && P.innerHTML == null) ||
-          (T.textContent && P.textContent == null)) &&
+          (D = P.onVnodeBeforeUpdate) && Pe(D, g, d, a),
+          M && ot(d, a, g, "beforeUpdate"),
+          g && lt(g, !0),
+          ((T.innerHTML && P.innerHTML == null) ||
+            (T.textContent && P.textContent == null)) &&
           u(C, ""),
-        x
-          ? st(a.dynamicChildren, x, C, g, y, Pn(d, v), b)
-          : E || Q(a, d, C, null, g, y, Pn(d, v), b, !1),
-        S > 0)
+          x
+            ? st(a.dynamicChildren, x, C, g, y, Pn(d, v), b)
+            : E || Q(a, d, C, null, g, y, Pn(d, v), b, !1),
+          S > 0)
       ) {
         if (S & 16) St(C, T, P, g, v);
         else if (
           (S & 2 && T.class !== P.class && r(C, "class", null, P.class, v),
-          S & 4 && r(C, "style", T.style, P.style, v),
-          S & 8)
+            S & 4 && r(C, "style", T.style, P.style, v),
+            S & 8)
         ) {
           const B = d.dynamicProps;
           for (let K = 0; K < B.length; K++) {
@@ -2479,9 +2479,9 @@ function jo(e, t) {
         a == null
           ? (s(x, g, y), s(M, g, y), Qe(d.children || [], g, M, v, b, E, C, S))
           : T > 0 && T & 64 && P && a.dynamicChildren
-          ? (st(a.dynamicChildren, P, g, v, b, E, C),
-            (d.key != null || (v && d === v.subTree)) && Xi(a, d, !0))
-          : Q(a, d, g, M, v, b, E, C, S);
+            ? (st(a.dynamicChildren, P, g, v, b, E, C),
+              (d.key != null || (v && d === v.subTree)) && Xi(a, d, !0))
+            : Q(a, d, g, M, v, b, E, C, S);
     },
     Qt = (a, d, g, y, v, b, E, C, S) => {
       (d.slotScopeIds = C),
@@ -2538,7 +2538,7 @@ function jo(e, t) {
             z === null && zo(a, ve.el),
             D && ye(D, v),
             (me = T.props && T.props.onVnodeUpdated) &&
-              ye(() => Pe(me, B, T, K), v);
+            ye(() => Pe(me, B, T, K), v);
         } else {
           let T;
           const { el: P, props: D } = d,
@@ -2602,10 +2602,10 @@ function jo(e, t) {
       D & 8
         ? (M & 16 && Ct(x, v, b), T !== x && u(g, T))
         : M & 16
-        ? D & 16
-          ? Kt(x, T, g, y, v, b, E, C, S)
-          : Ct(x, v, b, !0)
-        : (M & 8 && u(g, ""), D & 16 && Qe(T, g, y, v, b, E, C, S));
+          ? D & 16
+            ? Kt(x, T, g, y, v, b, E, C, S)
+            : Ct(x, v, b, !0)
+          : (M & 8 && u(g, ""), D & 16 && Qe(T, g, y, v, b, E, C, S));
     },
     it = (a, d, g, y, v, b, E, C, S) => {
       (a = a || mt), (d = d || mt);
@@ -2624,14 +2624,14 @@ function jo(e, t) {
       const M = d.length;
       let T = a.length - 1,
         P = M - 1;
-      for (; x <= T && x <= P; ) {
+      for (; x <= T && x <= P;) {
         const D = a[x],
           B = (d[x] = S ? We(d[x]) : Oe(d[x]));
         if (Tt(D, B)) A(D, B, g, null, v, b, E, C, S);
         else break;
         x++;
       }
-      for (; x <= T && x <= P; ) {
+      for (; x <= T && x <= P;) {
         const D = a[T],
           B = (d[P] = S ? We(d[P]) : Oe(d[P]));
         if (Tt(D, B)) A(D, B, g, null, v, b, E, C, S);
@@ -2642,10 +2642,10 @@ function jo(e, t) {
         if (x <= P) {
           const D = P + 1,
             B = D < M ? d[D].el : y;
-          for (; x <= P; )
+          for (; x <= P;)
             A(null, (d[x] = S ? We(d[x]) : Oe(d[x])), g, B, v, b, E, C, S), x++;
         }
-      } else if (x > P) for (; x <= T; ) Ie(a[x], v, b, !0), x++;
+      } else if (x > P) for (; x <= T;) Ie(a[x], v, b, !0), x++;
       else {
         const D = x,
           B = x,
@@ -2749,9 +2749,9 @@ function jo(e, t) {
       } = a;
       if (
         (T === -2 && (v = !1),
-        C != null && ($e(), Lt(C, null, g, a, !0), qe()),
-        D != null && (d.renderCache[D] = void 0),
-        M & 256)
+          C != null && ($e(), Lt(C, null, g, a, !0), qe()),
+          D != null && (d.renderCache[D] = void 0),
+          M & 256)
       ) {
         d.ctx.deactivate(a);
         return;
@@ -2770,8 +2770,8 @@ function jo(e, t) {
           M & 64
             ? a.type.remove(a, d, g, Et, y)
             : x && !x.hasOnce && (b !== $ || (T > 0 && T & 64))
-            ? Ct(x, d, g, !1, !0)
-            : ((b === $ && T & 384) || (!v && M & 16)) && Ct(S, d, g),
+              ? Ct(x, d, g, !1, !0)
+              : ((b === $ && T & 384) || (!v && M & 16)) && Ct(S, d, g),
           y && ms(a);
       }
       ((K && (z = E && E.onVnodeUnmounted)) || B) &&
@@ -2800,7 +2800,7 @@ function jo(e, t) {
     },
     dr = (a, d) => {
       let g;
-      for (; a !== d; ) (g = p(a)), i(a), (a = g);
+      for (; a !== d;) (g = p(a)), i(a), (a = g);
       i(d);
     },
     hr = (a, d, g) => {
@@ -2827,12 +2827,12 @@ function jo(e, t) {
     };
   let An = !1;
   const vs = (a, d, g) => {
-      a == null
-        ? d._vnode && Ie(d._vnode, null, null, !0)
-        : A(d._vnode || null, a, d, null, null, null, g),
-        (d._vnode = a),
-        An || ((An = !0), Ss(), ki(), (An = !1));
-    },
+    a == null
+      ? d._vnode && Ie(d._vnode, null, null, !0)
+      : A(d._vnode || null, a, d, null, null, null, g),
+      (d._vnode = a),
+      An || ((An = !0), Ss(), ki(), (An = !1));
+  },
     Et = {
       p: A,
       um: Ie,
@@ -2874,7 +2874,7 @@ function Xi(e, t, n = !1) {
         !l.dynamicChildren &&
         ((l.patchFlag <= 0 || l.patchFlag === 32) &&
           ((l = i[r] = We(i[r])), (l.el = o.el)),
-        !n && l.patchFlag !== -2 && Xi(o, l)),
+          !n && l.patchFlag !== -2 && Xi(o, l)),
         l.type === wn && l.patchFlag !== -1 && (l.el = o.el),
         l.type === Ne && !l.el && (l.el = o.el);
     }
@@ -2891,12 +2891,12 @@ function Do(e) {
         (t[s] = i), n.push(s);
         continue;
       }
-      for (r = 0, o = n.length - 1; r < o; )
+      for (r = 0, o = n.length - 1; r < o;)
         (l = (r + o) >> 1), e[n[l]] < f ? (r = l + 1) : (o = l);
       f < e[n[r]] && (r > 0 && (t[s] = n[r - 1]), (n[r] = s));
     }
   }
-  for (r = n.length, o = n[r - 1]; r-- > 0; ) (n[r] = o), (o = t[o]);
+  for (r = n.length, o = n[r - 1]; r-- > 0;) (n[r] = o), (o = t[o]);
   return n;
 }
 function Qi(e) {
@@ -2921,7 +2921,7 @@ function Ki(e, t, n = Z) {
       const w = Ho();
       f = w.__watcherHandles || (w.__watcherHandles = []);
     } else if (!c) {
-      const w = () => {};
+      const w = () => { };
       return (w.stop = je), (w.resume = je), (w.pause = je), w;
     }
   }
@@ -2930,10 +2930,10 @@ function Ki(e, t, n = Z) {
   let h = !1;
   r === "post"
     ? (l.scheduler = (w) => {
-        ye(w, u && u.suspense);
-      })
+      ye(w, u && u.suspense);
+    })
     : r !== "sync" &&
-      ((h = !0),
+    ((h = !0),
       (l.scheduler = (w, _) => {
         _ ? w() : os(w);
       })),
@@ -2973,7 +2973,7 @@ function $o(e, t, ...n) {
     o = r && Bo(s, t.slice(7));
   o &&
     (o.trim && (i = n.map((u) => (ne(u) ? u.trim() : u))),
-    o.number && (i = n.map(br)));
+      o.number && (i = n.map(br)));
   let l,
     c = s[(l = Sn(t))] || s[(l = Sn(Ge(t)))];
   !c && r && (c = s[(l = Sn(ht(t)))]), c && De(c, e, 6, i);
@@ -3015,22 +3015,22 @@ function bn(e, t) {
 }
 function Ms(e) {
   const {
-      type: t,
-      vnode: n,
-      proxy: s,
-      withProxy: i,
-      propsOptions: [r],
-      slots: o,
-      attrs: l,
-      emit: c,
-      render: f,
-      renderCache: u,
-      props: h,
-      data: p,
-      setupState: w,
-      ctx: _,
-      inheritAttrs: A,
-    } = e,
+    type: t,
+    vnode: n,
+    proxy: s,
+    withProxy: i,
+    propsOptions: [r],
+    slots: o,
+    attrs: l,
+    emit: c,
+    render: f,
+    renderCache: u,
+    props: h,
+    data: p,
+    setupState: w,
+    ctx: _,
+    inheritAttrs: A,
+  } = e,
     j = ln(e);
   let R, H;
   try {
@@ -3058,7 +3058,7 @@ function Ms(e) {
   }
   return (
     n.dirs &&
-      ((X = xt(X, null, !1, !0)),
+    ((X = xt(X, null, !1, !0)),
       (X.dirs = X.dirs ? X.dirs.concat(n.dirs) : n.dirs)),
     n.transition && ls(X, n.transition),
     (R = X),
@@ -3067,11 +3067,11 @@ function Ms(e) {
   );
 }
 const No = (e) => {
-    let t;
-    for (const n in e)
-      (n === "class" || n === "style" || fn(n)) && ((t || (t = {}))[n] = e[n]);
-    return t;
-  },
+  let t;
+  for (const n in e)
+    (n === "class" || n === "style" || fn(n)) && ((t || (t = {}))[n] = e[n]);
+  return t;
+},
   Jo = (e, t) => {
     const n = {};
     for (const s in e) (!Kn(s) || !(s.slice(9) in t)) && (n[s] = e[s]);
@@ -3096,12 +3096,12 @@ function Vo(e, t, n) {
     return (i || l) && (!l || !l.$stable)
       ? !0
       : s === o
-      ? !1
-      : s
-      ? o
-        ? Os(s, o, f)
-        : !0
-      : !!o;
+        ? !1
+        : s
+          ? o
+            ? Os(s, o, f)
+            : !0
+          : !!o;
   return !1;
 }
 function Os(e, t, n) {
@@ -3114,7 +3114,7 @@ function Os(e, t, n) {
   return !1;
 }
 function zo({ vnode: e, parent: t }, n) {
-  for (; t; ) {
+  for (; t;) {
     const s = t.subTree;
     if ((s.suspense && s.suspense.activeBranch === e && (s.el = e.el), s === e))
       ((e = t.vnode).el = n), (t = t.parent);
@@ -3218,11 +3218,11 @@ function m(
       ? (ds(c, n), r & 128 && e.normalize(c))
       : n && (c.shapeFlag |= ne(n) ? 8 : 16),
     qt > 0 &&
-      !o &&
-      xe &&
-      (c.patchFlag > 0 || r & 6) &&
-      c.patchFlag !== 32 &&
-      xe.push(c),
+    !o &&
+    xe &&
+    (c.patchFlag > 0 || r & 6) &&
+    c.patchFlag !== 32 &&
+    xe.push(c),
     c
   );
 }
@@ -3233,9 +3233,9 @@ function Ko(e, t = null, n = null, s = 0, i = null, r = !1) {
     return (
       n && ds(l, n),
       qt > 0 &&
-        !r &&
-        xe &&
-        (l.shapeFlag & 6 ? (xe[xe.indexOf(e)] = l) : xe.push(l)),
+      !r &&
+      xe &&
+      (l.shapeFlag & 6 ? (xe[xe.indexOf(e)] = l) : xe.push(l)),
       (l.patchFlag = -2),
       l
     );
@@ -3305,10 +3305,10 @@ function Oe(e) {
   return e == null || typeof e == "boolean"
     ? N(Ne)
     : F(e)
-    ? N($, null, e.slice())
-    : fs(e)
-    ? We(e)
-    : N(wn, null, String(e));
+      ? N($, null, e.slice())
+      : fs(e)
+        ? We(e)
+        : N(wn, null, String(e));
 }
 function We(e) {
   return (e.el === null && e.patchFlag !== -1) || e.memo ? e : xt(e);
@@ -3329,8 +3329,8 @@ function ds(e, t) {
       !i && !$i(t)
         ? (t._ctx = we)
         : i === 3 &&
-          we &&
-          (we.slots._ === 1 ? (t._ = 1) : ((t._ = 2), (e.patchFlag |= 1024)));
+        we &&
+        (we.slots._ === 1 ? (t._ = 1) : ((t._ = 2), (e.patchFlag |= 1024)));
     }
   else
     U(t)
@@ -3452,15 +3452,15 @@ let un, zn;
     (zn = t("__VUE_SSR_SETTERS__", (n) => (Nt = n)));
 }
 const Vt = (e) => {
-    const t = de;
-    return (
-      un(e),
-      e.scope.on(),
-      () => {
-        e.scope.off(), un(t);
-      }
-    );
-  },
+  const t = de;
+  return (
+    un(e),
+    e.scope.on(),
+    () => {
+      e.scope.off(), un(t);
+    }
+  );
+},
   Ls = () => {
     de && de.scope.off(), un(null);
   };
@@ -3539,15 +3539,15 @@ function rl(e) {
 function hs(e) {
   return e.exposed
     ? e.exposeProxy ||
-        (e.exposeProxy = new Proxy(Si(zr(e.exposed)), {
-          get(t, n) {
-            if (n in t) return t[n];
-            if (n in Dt) return Dt[n](e);
-          },
-          has(t, n) {
-            return n in t || n in Dt;
-          },
-        }))
+    (e.exposeProxy = new Proxy(Si(zr(e.exposed)), {
+      get(t, n) {
+        if (n in t) return t[n];
+        if (n in Dt) return Dt[n](e);
+      },
+      has(t, n) {
+        return n in t || n in Dt;
+      },
+    }))
     : e.proxy;
 }
 function ol(e) {
@@ -3564,7 +3564,7 @@ const Fs = typeof window < "u" && window.trustedTypes;
 if (Fs)
   try {
     Xn = Fs.createPolicy("vue", { createHTML: (e) => e });
-  } catch {}
+  } catch { }
 const ir = Xn ? (e) => Xn.createHTML(e) : (e) => e,
   cl = "http://www.w3.org/2000/svg",
   al = "http://www.w3.org/1998/Math/MathML",
@@ -3583,15 +3583,15 @@ const ir = Xn ? (e) => Xn.createHTML(e) : (e) => e,
         t === "svg"
           ? Ue.createElementNS(cl, e)
           : t === "mathml"
-          ? Ue.createElementNS(al, e)
-          : n
-          ? Ue.createElement(e, { is: n })
-          : Ue.createElement(e);
+            ? Ue.createElementNS(al, e)
+            : n
+              ? Ue.createElement(e, { is: n })
+              : Ue.createElement(e);
       return (
         e === "select" &&
-          s &&
-          s.multiple != null &&
-          i.setAttribute("multiple", s.multiple),
+        s &&
+        s.multiple != null &&
+        i.setAttribute("multiple", s.multiple),
         i
       );
     },
@@ -3615,7 +3615,7 @@ const ir = Xn ? (e) => Xn.createHTML(e) : (e) => e,
         for (
           ;
           t.insertBefore(i.cloneNode(!0), n),
-            !(i === r || !(i = i.nextSibling));
+          !(i === r || !(i = i.nextSibling));
 
         );
       else {
@@ -3623,13 +3623,13 @@ const ir = Xn ? (e) => Xn.createHTML(e) : (e) => e,
           s === "svg"
             ? `<svg>${e}</svg>`
             : s === "mathml"
-            ? `<math>${e}</math>`
-            : e
+              ? `<math>${e}</math>`
+              : e
         );
         const l = Hs.content;
         if (s === "svg" || s === "mathml") {
           const c = l.firstChild;
-          for (; c.firstChild; ) l.appendChild(c.firstChild);
+          for (; c.firstChild;) l.appendChild(c.firstChild);
           l.removeChild(c);
         }
         t.insertBefore(l, n);
@@ -3647,8 +3647,8 @@ function dl(e, t, n) {
     t == null
       ? e.removeAttribute("class")
       : n
-      ? e.setAttribute("class", t)
-      : (e.className = t);
+        ? e.setAttribute("class", t)
+        : (e.className = t);
 }
 const Us = Symbol("_vod"),
   hl = Symbol("_vsh"),
@@ -3707,8 +3707,8 @@ function Ns(e, t, n, s, i, r = Sr(t)) {
       ? e.removeAttributeNS(qs, t.slice(6, t.length))
       : e.setAttributeNS(qs, t, n)
     : n == null || (r && !li(n))
-    ? e.removeAttribute(t)
-    : e.setAttribute(t, r ? "" : Je(n) ? String(n) : n);
+      ? e.removeAttribute(t)
+      : e.setAttribute(t, r ? "" : Je(n) ? String(n) : n);
 }
 function Js(e, t, n, s, i) {
   if (t === "innerHTML" || t === "textContent") {
@@ -3730,12 +3730,12 @@ function Js(e, t, n, s, i) {
     l === "boolean"
       ? (n = li(n))
       : n == null && l === "string"
-      ? ((n = ""), (o = !0))
-      : l === "number" && ((n = 0), (o = !0));
+        ? ((n = ""), (o = !0))
+        : l === "number" && ((n = 0), (o = !0));
   }
   try {
     e[t] = n;
-  } catch {}
+  } catch { }
   o && e.removeAttribute(i || t);
 }
 function bl(e, t, n, s) {
@@ -3763,7 +3763,7 @@ function yl(e) {
   if (zs.test(e)) {
     t = {};
     let s;
-    for (; (s = e.match(zs)); )
+    for (; (s = e.match(zs));)
       (e = e.slice(0, e.length - s[0].length)), (t[s[0].toLowerCase()] = !0);
   }
   return [e[2] === ":" ? e.slice(3) : ht(e.slice(2)), t];
@@ -3791,35 +3791,35 @@ function Cl(e, t) {
   } else return t;
 }
 const Xs = (e) =>
-    e.charCodeAt(0) === 111 &&
-    e.charCodeAt(1) === 110 &&
-    e.charCodeAt(2) > 96 &&
-    e.charCodeAt(2) < 123,
+  e.charCodeAt(0) === 111 &&
+  e.charCodeAt(1) === 110 &&
+  e.charCodeAt(2) > 96 &&
+  e.charCodeAt(2) < 123,
   El = (e, t, n, s, i, r) => {
     const o = i === "svg";
     t === "class"
       ? dl(e, s, o)
       : t === "style"
-      ? ml(e, n, s)
-      : fn(t)
-      ? Kn(t) || _l(e, t, n, s, r)
-      : (
-          t[0] === "."
-            ? ((t = t.slice(1)), !0)
-            : t[0] === "^"
-            ? ((t = t.slice(1)), !1)
-            : Il(e, t, s, o)
-        )
-      ? (Js(e, t, s),
-        !e.tagName.includes("-") &&
-          (t === "value" || t === "checked" || t === "selected") &&
-          Ns(e, t, s, o, r, t !== "value"))
-      : e._isVueCE && (/[A-Z]/.test(t) || !ne(s))
-      ? Js(e, Ge(t), s, r, t)
-      : (t === "true-value"
-          ? (e._trueValue = s)
-          : t === "false-value" && (e._falseValue = s),
-        Ns(e, t, s, o));
+        ? ml(e, n, s)
+        : fn(t)
+          ? Kn(t) || _l(e, t, n, s, r)
+          : (
+            t[0] === "."
+              ? ((t = t.slice(1)), !0)
+              : t[0] === "^"
+                ? ((t = t.slice(1)), !1)
+                : Il(e, t, s, o)
+          )
+            ? (Js(e, t, s),
+              !e.tagName.includes("-") &&
+              (t === "value" || t === "checked" || t === "selected") &&
+              Ns(e, t, s, o, r, t !== "value"))
+            : e._isVueCE && (/[A-Z]/.test(t) || !ne(s))
+              ? Js(e, Ge(t), s, r, t)
+              : (t === "true-value"
+                ? (e._trueValue = s)
+                : t === "false-value" && (e._falseValue = s),
+                Ns(e, t, s, o));
   };
 function Il(e, t, n, s) {
   if (s)
@@ -3863,7 +3863,7 @@ const Rl = (...e) => {
       const o = n(i, !1, Pl(i));
       return (
         i instanceof Element &&
-          (i.removeAttribute("v-cloak"), i.setAttribute("data-v-app", "")),
+        (i.removeAttribute("v-cloak"), i.setAttribute("data-v-app", "")),
         o
       );
     }),
@@ -3918,15 +3918,15 @@ function tt() {
     containerRef: I(null),
     contentRef: I(null),
     sections: I([]),
-    getSections: () => {},
-    scroll: () => {},
-    registerSection: () => {},
-    unregisterSection: () => {},
+    getSections: () => { },
+    scroll: () => { },
+    registerSection: () => { },
+    unregisterSection: () => { },
   });
 }
 const jl = {
-    class: "absolute top-0 right-0 w-8 h-full z-30 font-rubik py-[3dvw]",
-  },
+  class: "absolute top-0 right-0 w-8 h-full z-30 font-rubik py-[3dvw]",
+},
   Ll = ["data-scroll-thumb-y"],
   Dl = {
     class:
@@ -3948,23 +3948,23 @@ const jl = {
           if (
             !(!f.value || !u.value) &&
             ((n.value = u.value.clientHeight > f.value.clientHeight),
-            !!n.value && !(!r.value || !i.value) && !o.value)
+              !!n.value && !(!r.value || !i.value) && !o.value)
           ) {
             const A = u.value.scrollHeight - f.value.clientHeight,
               j = i.value.clientHeight - r.value.clientHeight;
             A > 0 &&
               ((s.value = f.value.scrollTop / A),
-              (t.value = Math.round(j * s.value)));
+                (t.value = Math.round(j * s.value)));
           }
         },
         p = (A) => {
           n.value &&
             ((o.value = !0),
-            (l.value = A.clientY),
-            (c.value = t.value),
-            document.addEventListener("mousemove", w),
-            document.addEventListener("mouseup", _),
-            A.preventDefault());
+              (l.value = A.clientY),
+              (c.value = t.value),
+              document.addEventListener("mousemove", w),
+              document.addEventListener("mouseup", _),
+              A.preventDefault());
         },
         w = (A) => {
           if (!o.value) return;
@@ -3987,9 +3987,9 @@ const jl = {
             f.value &&
               u.value &&
               (h(),
-              f.value.addEventListener("scroll", h),
-              window.addEventListener("resize", h),
-              clearInterval(A));
+                f.value.addEventListener("scroll", h),
+                window.addEventListener("resize", h),
+                clearInterval(A));
           }, 100);
         }),
         cs(() => {
@@ -4059,59 +4059,59 @@ const jl = {
             m("div", Ul, [
               m("span", Bl, [
                 (k(!0),
-                O(
-                  $,
-                  null,
-                  ce(
-                    n.value,
-                    (r, o) => (
-                      k(),
-                      O(
-                        "span",
-                        {
-                          key: o,
-                          class:
-                            "block transition-all duration-200 group-hover:-translate-y-[200%]",
-                          style: Le({
-                            "--i": o,
-                            "transition-delay": "calc(var(--i) * 30ms)",
-                          }),
-                        },
-                        ee(r),
-                        5
+                  O(
+                    $,
+                    null,
+                    ce(
+                      n.value,
+                      (r, o) => (
+                        k(),
+                        O(
+                          "span",
+                          {
+                            key: o,
+                            class:
+                              "block transition-all duration-200 group-hover:-translate-y-[200%]",
+                            style: Le({
+                              "--i": o,
+                              "transition-delay": "calc(var(--i) * 30ms)",
+                            }),
+                          },
+                          ee(r),
+                          5
+                        )
                       )
-                    )
-                  ),
-                  128
-                )),
+                    ),
+                    128
+                  )),
               ]),
               m("span", $l, [
                 (k(!0),
-                O(
-                  $,
-                  null,
-                  ce(
-                    n.value,
-                    (r, o) => (
-                      k(),
-                      O(
-                        "span",
-                        {
-                          key: "bot-" + o,
-                          class:
-                            "block text-red-custom transition-all duration-200 group-hover:-translate-y-full",
-                          style: Le({
-                            "--i": o,
-                            "transition-delay": "calc(var(--i) * 30ms)",
-                          }),
-                        },
-                        ee(r),
-                        5
+                  O(
+                    $,
+                    null,
+                    ce(
+                      n.value,
+                      (r, o) => (
+                        k(),
+                        O(
+                          "span",
+                          {
+                            key: "bot-" + o,
+                            class:
+                              "block text-red-custom transition-all duration-200 group-hover:-translate-y-full",
+                            style: Le({
+                              "--i": o,
+                              "transition-delay": "calc(var(--i) * 30ms)",
+                            }),
+                          },
+                          ee(r),
+                          5
+                        )
                       )
-                    )
-                  ),
-                  128
-                )),
+                    ),
+                    128
+                  )),
               ]),
             ]),
           ],
@@ -4205,19 +4205,19 @@ class ut {
 class Se {
   constructor(t) {
     (this.areAnimationsEnabled = !1),
-      (this.enableAnimations = () => {}),
-      (this.disableAnimations = () => {}),
-      (this.prepareForAnimations = () => {}),
-      (this.tick = () => {}),
+      (this.enableAnimations = () => { }),
+      (this.disableAnimations = () => { }),
+      (this.prepareForAnimations = () => { }),
+      (this.tick = () => { }),
       (this.id = Symbol()),
       (this.domSection = t ?? null);
   }
   reset() {
     (this.areAnimationsEnabled = !1),
-      (this.enableAnimations = () => {}),
-      (this.disableAnimations = () => {}),
-      (this.prepareForAnimations = () => {}),
-      (this.tick = () => {}),
+      (this.enableAnimations = () => { }),
+      (this.disableAnimations = () => { }),
+      (this.prepareForAnimations = () => { }),
+      (this.tick = () => { }),
       this.removeAnimationTriggers();
   }
   animate(t) {
@@ -4253,10 +4253,10 @@ class Se {
   }
 }
 const ze = (e, t) => {
-    const n = e.__vccOpts || e;
-    for (const [s, i] of t) n[s] = i;
-    return n;
-  },
+  const n = e.__vccOpts || e;
+  for (const [s, i] of t) n[s] = i;
+  return n;
+},
   Jl = {},
   Vl = {
     xmlns: "http://www.w3.org/2000/svg",
@@ -4379,15 +4379,15 @@ const Zl = ze(Ql, [["render", Wl]]),
                 Yl,
                 [
                   h[2] ||
-                    (h[2] = m(
-                      "div",
-                      {
-                        class:
-                          "absolute inset-0 w-full h-full bg-black opacity-25 -z-10 rounded-3xl",
-                      },
-                      null,
-                      -1
-                    )),
+                  (h[2] = m(
+                    "div",
+                    {
+                      class:
+                        "absolute inset-0 w-full h-full bg-black opacity-25 -z-10 rounded-3xl",
+                    },
+                    null,
+                    -1
+                  )),
                   m(
                     "div",
                     {
@@ -4397,36 +4397,36 @@ const Zl = ze(Ql, [["render", Wl]]),
                     },
                     [
                       (k(!0),
-                      O(
-                        $,
-                        null,
-                        ce(
-                          q(n)(),
-                          (p, w) => (
-                            k(),
-                            te(
-                              yn,
-                              {
-                                key: p.id,
-                                text: p.id.replace("-", " "),
-                                href: "",
-                                onClick: (_) => c(_, p.el),
-                                class: he([
-                                  "navLink pointer-events-auto relative after:content-[''] after:h-[1px] after:left-0 after:bottom-0 after:absolute after:bg-white",
-                                  {
-                                    "after:transition-all after:duration-300":
-                                      w === q(n)().length - 1,
-                                  },
-                                ]),
-                              },
-                              null,
-                              8,
-                              ["text", "onClick", "class"]
+                        O(
+                          $,
+                          null,
+                          ce(
+                            q(n)(),
+                            (p, w) => (
+                              k(),
+                              te(
+                                yn,
+                                {
+                                  key: p.id,
+                                  text: p.id.replace("-", " "),
+                                  href: "",
+                                  onClick: (_) => c(_, p.el),
+                                  class: he([
+                                    "navLink pointer-events-auto relative after:content-[''] after:h-[1px] after:left-0 after:bottom-0 after:absolute after:bg-white",
+                                    {
+                                      "after:transition-all after:duration-300":
+                                        w === q(n)().length - 1,
+                                    },
+                                  ]),
+                                },
+                                null,
+                                8,
+                                ["text", "onClick", "class"]
+                              )
                             )
-                          )
-                        ),
-                        128
-                      )),
+                          ),
+                          128
+                        )),
                     ],
                     512
                   ),
@@ -4452,54 +4452,54 @@ const Zl = ze(Ql, [["render", Wl]]),
                 },
                 [
                   h[3] ||
-                    (h[3] = m(
-                      "div",
-                      {
-                        class:
-                          "absolute inset-0 w-full h-full bg-black opacity-75 -z-10",
-                      },
-                      null,
-                      -1
-                    )),
+                  (h[3] = m(
+                    "div",
+                    {
+                      class:
+                        "absolute inset-0 w-full h-full bg-black opacity-75 -z-10",
+                    },
+                    null,
+                    -1
+                  )),
                   m("div", Gl, [
                     N(Zl, {
                       class: "absolute top-4 left-4 h-12 w-12 cursor-pointer",
                       onClick: h[1] || (h[1] = (p) => (l.value = !1)),
                     }),
                     (k(!0),
-                    O(
-                      $,
-                      null,
-                      ce(
-                        q(n)(),
-                        (p) => (
-                          k(),
-                          O(
-                            "span",
-                            { key: p.id, class: "flex-1 flex items-center" },
-                            [
-                              m(
-                                "a",
-                                {
-                                  href: "",
-                                  onClick: (w) => {
-                                    c(w, p.el), (l.value = !1);
+                      O(
+                        $,
+                        null,
+                        ce(
+                          q(n)(),
+                          (p) => (
+                            k(),
+                            O(
+                              "span",
+                              { key: p.id, class: "flex-1 flex items-center" },
+                              [
+                                m(
+                                  "a",
+                                  {
+                                    href: "",
+                                    onClick: (w) => {
+                                      c(w, p.el), (l.value = !1);
+                                    },
+                                    class: he([
+                                      "text-3xl flex items-center justify-center transition-all cursor-pointer pointer-events-auto",
+                                      { "text-red-custom": p.id === o.value },
+                                    ]),
                                   },
-                                  class: he([
-                                    "text-3xl flex items-center justify-center transition-all cursor-pointer pointer-events-auto",
-                                    { "text-red-custom": p.id === o.value },
-                                  ]),
-                                },
-                                ee(p.id),
-                                11,
-                                ec
-                              ),
-                            ]
+                                  ee(p.id),
+                                  11,
+                                  ec
+                                ),
+                              ]
+                            )
                           )
-                        )
-                      ),
-                      128
-                    )),
+                        ),
+                        128
+                      )),
                   ]),
                 ],
                 2
@@ -4632,9 +4632,8 @@ const uc = ze(lc, [["render", ac]]),
           (_.textContent = f(p, w)),
             document.head.appendChild(_),
             r.value.forEach((A) => {
-              (A.style.animation = `${w} ${
-                p * t.duration
-              }s cubic-bezier(0.25, 0.1, 0.25, 1.4) infinite`),
+              (A.style.animation = `${w} ${p * t.duration
+                }s cubic-bezier(0.25, 0.1, 0.25, 1.4) infinite`),
                 (A.style.animationDelay = "calc(var(--i) * 100ms)");
             }),
             (n.value = new Se(t.container)),
@@ -4649,43 +4648,43 @@ const uc = ze(lc, [["render", ac]]),
           k(),
           O("div", null, [
             (k(!0),
-            O(
-              $,
-              null,
-              ce(
-                c.value,
-                (_, A) => (
-                  k(),
-                  O("p", { key: A, class: "word flex", ref_for: !0, ref: o }, [
-                    (k(!0),
-                    O(
-                      $,
-                      null,
-                      ce(
-                        _,
-                        (j, R) => (
-                          k(),
-                          O(
-                            "span",
-                            {
-                              key: R,
-                              class: "letter",
-                              ref_for: !0,
-                              ref: l,
-                              style: Le({ "--i": R }),
-                            },
-                            ee(j),
-                            5
-                          )
-                        )
-                      ),
-                      128
-                    )),
-                  ])
-                )
-              ),
-              128
-            )),
+              O(
+                $,
+                null,
+                ce(
+                  c.value,
+                  (_, A) => (
+                    k(),
+                    O("p", { key: A, class: "word flex", ref_for: !0, ref: o }, [
+                      (k(!0),
+                        O(
+                          $,
+                          null,
+                          ce(
+                            _,
+                            (j, R) => (
+                              k(),
+                              O(
+                                "span",
+                                {
+                                  key: R,
+                                  class: "letter",
+                                  ref_for: !0,
+                                  ref: l,
+                                  style: Le({ "--i": R }),
+                                },
+                                ee(j),
+                                5
+                              )
+                            )
+                          ),
+                          128
+                        )),
+                    ])
+                  )
+                ),
+                128
+              )),
           ])
         )
       );
@@ -4749,20 +4748,20 @@ const uc = ze(lc, [["render", ac]]),
                 m("div", hc, [
                   m("div", pc, [
                     i[1] ||
-                      (i[1] = m(
-                        "p",
-                        { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
-                        "In order",
-                        -1
-                      )),
+                    (i[1] = m(
+                      "p",
+                      { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
+                      "In order",
+                      -1
+                    )),
                     m("p", gc, [
                       i[0] ||
-                        (i[0] = m(
-                          "span",
-                          { class: "standard-text" },
-                          "to ",
-                          -1
-                        )),
+                      (i[0] = m(
+                        "span",
+                        { class: "standard-text" },
+                        "to ",
+                        -1
+                      )),
                       n.value
                         ? (k(),
                           te(
@@ -4787,26 +4786,26 @@ const uc = ze(lc, [["render", ac]]),
                         : At("", !0),
                     ]),
                     i[2] ||
-                      (i[2] = m(
-                        "p",
-                        { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
-                        "the future",
-                        -1
-                      )),
+                    (i[2] = m(
+                      "p",
+                      { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
+                      "the future",
+                      -1
+                    )),
                     i[3] ||
-                      (i[3] = m(
-                        "p",
-                        { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
-                        "one drop",
-                        -1
-                      )),
+                    (i[3] = m(
+                      "p",
+                      { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
+                      "one drop",
+                      -1
+                    )),
                     i[4] ||
-                      (i[4] = m(
-                        "p",
-                        { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
-                        "at a time.",
-                        -1
-                      )),
+                    (i[4] = m(
+                      "p",
+                      { class: "flex h-[8.4dvw] xl:h-[11dvh]" },
+                      "at a time.",
+                      -1
+                    )),
                   ]),
                 ]),
               ]),
@@ -4832,7 +4831,7 @@ Tankers are dispatched based on pressure — not real need.
 
 There is no predictive intelligence, no transparent allocation, and no accountability tracking.
 
-JalRakshak was built to change this."',
+AQUASYNERGY was built to change this."',
       from: "2004",
       to: "2019",
     },
@@ -4866,8 +4865,8 @@ JalRakshak was built to change this."',
         l = () => {
           if (!n.value) return;
           const f =
-              -o.contentSection.getBoundingClientRect().height +
-              n.value.offsetHeight,
+            -o.contentSection.getBoundingClientRect().height +
+            n.value.offsetHeight,
             u = o.contentSection.getBoundingClientRect().top;
           (i.value = "absolute"),
             (r.value = 0),
@@ -4998,15 +4997,15 @@ JalRakshak was built to change this."',
                             [
                               m("div", vc, [
                                 A[0] ||
-                                  (A[0] = m(
-                                    "div",
-                                    {
-                                      class:
-                                        "absolute h-full w-full top-0 left-0 bg-[url('/backgrounds/room.jpg')] bg-cover bg-bottom",
-                                    },
-                                    null,
-                                    -1
-                                  )),
+                                (A[0] = m(
+                                  "div",
+                                  {
+                                    class:
+                                      "absolute h-full w-full top-0 left-0 bg-[url('/backgrounds/room.jpg')] bg-cover bg-bottom",
+                                  },
+                                  null,
+                                  -1
+                                )),
                                 m("div", bc, [
                                   m("div", wc, [
                                     m("span", _c, ee(q(Pt)[h.value].from), 1),
@@ -5033,40 +5032,40 @@ JalRakshak was built to change this."',
                                     },
                                     [
                                       (k(!0),
-                                      O(
-                                        $,
-                                        null,
-                                        ce(
-                                          q(Pt),
-                                          (j) => (
-                                            k(),
-                                            O("div", Ac, [
-                                              m("div", Sc, [
-                                                m("h1", Cc, ee(j.when), 1),
+                                        O(
+                                          $,
+                                          null,
+                                          ce(
+                                            q(Pt),
+                                            (j) => (
+                                              k(),
+                                              O("div", Ac, [
+                                                m("div", Sc, [
+                                                  m("h1", Cc, ee(j.when), 1),
+                                                  m(
+                                                    "p",
+                                                    Ec,
+                                                    ee(j.description),
+                                                    1
+                                                  ),
+                                                ]),
                                                 m(
-                                                  "p",
-                                                  Ec,
-                                                  ee(j.description),
-                                                  1
+                                                  "img",
+                                                  {
+                                                    src: j.image,
+                                                    alt: "",
+                                                    class:
+                                                      "mr-0 md:mr-[6dvw] lg:mr-[12dvw] w-fit aspect-[9/16] max-h-full object-contain object-bottom",
+                                                  },
+                                                  null,
+                                                  8,
+                                                  Ic
                                                 ),
-                                              ]),
-                                              m(
-                                                "img",
-                                                {
-                                                  src: j.image,
-                                                  alt: "",
-                                                  class:
-                                                    "mr-0 md:mr-[6dvw] lg:mr-[12dvw] w-fit aspect-[9/16] max-h-full object-contain object-bottom",
-                                                },
-                                                null,
-                                                8,
-                                                Ic
-                                              ),
-                                            ])
-                                          )
-                                        ),
-                                        256
-                                      )),
+                                              ])
+                                            )
+                                          ),
+                                          256
+                                        )),
                                     ],
                                     512
                                   ),
@@ -5091,12 +5090,12 @@ JalRakshak was built to change this."',
                   },
                   [
                     (k(!0),
-                    O(
-                      $,
-                      null,
-                      ce([...q(Pt)], (j) => (k(), O("div", kc))),
-                      256
-                    )),
+                      O(
+                        $,
+                        null,
+                        ce([...q(Pt)], (j) => (k(), O("div", kc))),
+                        256
+                      )),
                   ],
                   512
                 ),
@@ -5133,42 +5132,42 @@ JalRakshak was built to change this."',
               m("div", Rc, [
                 m("div", Pc, [
                   (k(!0),
-                  O(
-                    $,
-                    null,
-                    ce(
-                      q(Pt),
-                      (s, i) => (
-                        k(),
-                        O(
-                          "div",
-                          {
-                            key: i,
-                            class:
-                              "h-fit flex-1 p-4 flex flex-col items-start cursor-default text-left gap-2",
-                          },
-                          [
-                            m("div", Mc, [
-                              m(
-                                "img",
-                                {
-                                  src: s.image,
-                                  alt: "",
-                                  class: "h-full w-full object-contain",
-                                },
-                                null,
-                                8,
-                                Oc
-                              ),
-                            ]),
-                            m("h1", jc, ee(s.when), 1),
-                            m("p", Lc, ee(s.description), 1),
-                          ]
+                    O(
+                      $,
+                      null,
+                      ce(
+                        q(Pt),
+                        (s, i) => (
+                          k(),
+                          O(
+                            "div",
+                            {
+                              key: i,
+                              class:
+                                "h-fit flex-1 p-4 flex flex-col items-start cursor-default text-left gap-2",
+                            },
+                            [
+                              m("div", Mc, [
+                                m(
+                                  "img",
+                                  {
+                                    src: s.image,
+                                    alt: "",
+                                    class: "h-full w-full object-contain",
+                                  },
+                                  null,
+                                  8,
+                                  Oc
+                                ),
+                              ]),
+                              m("h1", jc, ee(s.when), 1),
+                              m("p", Lc, ee(s.description), 1),
+                            ]
+                          )
                         )
-                      )
-                    ),
-                    128
-                  )),
+                      ),
+                      128
+                    )),
                 ]),
               ]),
             ]),
@@ -5526,126 +5525,126 @@ const Qc = ze(Vc, [["render", Xc]]),
                     m("div", Gc, [
                       m("div", ea, [
                         (k(!0),
-                        O(
-                          $,
-                          null,
-                          ce(
-                            q(Yc),
-                            (p, w) => (
-                              k(),
-                              te(
-                                Nc,
-                                {
-                                  key: w,
-                                  open: q(r)(w),
-                                  onToggle: (_) => q(o)(w),
-                                  onHover: (_) => (
-                                    q(t)(p.background),
-                                    q(s)(!0),
-                                    q(l) == w ? q(i)(!0) : q(i)(!1)
-                                  ),
-                                  onLeave:
-                                    h[2] ||
-                                    (h[2] = (_) => (q(s)(!1), q(i)(!1))),
-                                },
-                                {
-                                  header: re(() => [
-                                    m(
-                                      "img",
-                                      {
-                                        src: p.background,
-                                        alt: "",
-                                        class:
-                                          "absolute h-full w-full top-0 left-0 -z-20 brightness-50 object-cover",
-                                      },
-                                      null,
-                                      8,
-                                      ta
+                          O(
+                            $,
+                            null,
+                            ce(
+                              q(Yc),
+                              (p, w) => (
+                                k(),
+                                te(
+                                  Nc,
+                                  {
+                                    key: w,
+                                    open: q(r)(w),
+                                    onToggle: (_) => q(o)(w),
+                                    onHover: (_) => (
+                                      q(t)(p.background),
+                                      q(s)(!0),
+                                      q(l) == w ? q(i)(!0) : q(i)(!1)
                                     ),
-                                    m(
-                                      "h1",
-                                      na,
-                                      " 00-" +
+                                    onLeave:
+                                      h[2] ||
+                                      (h[2] = (_) => (q(s)(!1), q(i)(!1))),
+                                  },
+                                  {
+                                    header: re(() => [
+                                      m(
+                                        "img",
+                                        {
+                                          src: p.background,
+                                          alt: "",
+                                          class:
+                                            "absolute h-full w-full top-0 left-0 -z-20 brightness-50 object-cover",
+                                        },
+                                        null,
+                                        8,
+                                        ta
+                                      ),
+                                      m(
+                                        "h1",
+                                        na,
+                                        " 00-" +
                                         ee(
                                           (w + 1).toLocaleString("en-US", {
                                             minimumIntegerDigits: 2,
                                           })
                                         ),
-                                      1
-                                    ),
-                                    m("h1", null, ee(p.title), 1),
-                                  ]),
-                                  content: re(() => [
-                                    m("div", sa, [
-                                      m("div", ia, [
-                                        m("div", ra, [
-                                          m(
-                                            "img",
-                                            {
-                                              src: p.desktop_pic,
-                                              alt: "",
-                                              class:
-                                                "w-full lg:w-auto lg:h-52 object-contain",
-                                            },
-                                            null,
-                                            8,
-                                            oa
-                                          ),
-                                          m("p", la, ee(p.description), 1),
-                                          m(
-                                            "img",
-                                            {
-                                              src: p.mobile_pic,
-                                              alt: "",
-                                              class:
-                                                "h-52 aspect-[9/16] hidden lg:block",
-                                            },
-                                            null,
-                                            8,
-                                            ca
-                                          ),
-                                        ]),
-                                        m(
-                                          "a",
-                                          {
-                                            onMouseenter:
-                                              h[0] || (h[0] = (_) => q(n)(!0)),
-                                            onMouseleave:
-                                              h[1] || (h[1] = (_) => q(n)(!1)),
-                                            href: p.link,
-                                            class:
-                                              "relative w-full flex bg-center bg-cover bg-white",
-                                            target: "_blank",
-                                          },
-                                          [
-                                            N(
-                                              yn,
+                                        1
+                                      ),
+                                      m("h1", null, ee(p.title), 1),
+                                    ]),
+                                    content: re(() => [
+                                      m("div", sa, [
+                                        m("div", ia, [
+                                          m("div", ra, [
+                                            m(
+                                              "img",
                                               {
-                                                text: "View more",
-                                                href: p.link,
-                                                target: "_blank",
-                                                class: "z-10 h-full w-full p-4",
+                                                src: p.desktop_pic,
+                                                alt: "",
+                                                class:
+                                                  "w-full lg:w-auto lg:h-52 object-contain",
                                               },
                                               null,
                                               8,
-                                              ["href"]
+                                              oa
                                             ),
-                                          ],
-                                          40,
-                                          aa
-                                        ),
+                                            m("p", la, ee(p.description), 1),
+                                            m(
+                                              "img",
+                                              {
+                                                src: p.mobile_pic,
+                                                alt: "",
+                                                class:
+                                                  "h-52 aspect-[9/16] hidden lg:block",
+                                              },
+                                              null,
+                                              8,
+                                              ca
+                                            ),
+                                          ]),
+                                          m(
+                                            "a",
+                                            {
+                                              onMouseenter:
+                                                h[0] || (h[0] = (_) => q(n)(!0)),
+                                              onMouseleave:
+                                                h[1] || (h[1] = (_) => q(n)(!1)),
+                                              href: p.link,
+                                              class:
+                                                "relative w-full flex bg-center bg-cover bg-white",
+                                              target: "_blank",
+                                            },
+                                            [
+                                              N(
+                                                yn,
+                                                {
+                                                  text: "View more",
+                                                  href: p.link,
+                                                  target: "_blank",
+                                                  class: "z-10 h-full w-full p-4",
+                                                },
+                                                null,
+                                                8,
+                                                ["href"]
+                                              ),
+                                            ],
+                                            40,
+                                            aa
+                                          ),
+                                        ]),
                                       ]),
                                     ]),
-                                  ]),
-                                  _: 2,
-                                },
-                                1032,
-                                ["open", "onToggle", "onHover"]
+                                    _: 2,
+                                  },
+                                  1032,
+                                  ["open", "onToggle", "onHover"]
+                                )
                               )
-                            )
-                          ),
-                          128
-                        )),
+                            ),
+                            128
+                          )),
                       ]),
                     ]),
                   ]),
@@ -5678,72 +5677,72 @@ const Qc = ze(Vc, [["render", Xc]]),
   Gs = I(window.innerWidth);
 function cr() {
   const e = () => {
-      Gs.value = window.innerWidth;
-    },
+    Gs.value = window.innerWidth;
+  },
     t = _n(() => Gs.value >= 768);
   return { resetWidth: e, md: t };
 }
 const ar = {
-    __name: "Parallax",
-    setup(e) {
-      const { getPositions: t } = ps(),
-        { md: n } = cr(),
-        s = I(),
-        i = I(),
-        r = I([]),
-        o = I(0),
-        l = () => {
-          const c = s.value.getBoundingClientRect();
-          let f = t(),
-            u = c.width / 2 + c.left,
-            h = c.height / 2 + c.top;
-          if (!n.value) {
-            o.value = (o.value + 0.005) % 360;
-            const p = 300;
-            (f.x = p * Math.cos(o.value * 1.5)),
-              (f.y = p * Math.sin(o.value)),
-              (u = 0),
-              (h = 0);
+  __name: "Parallax",
+  setup(e) {
+    const { getPositions: t } = ps(),
+      { md: n } = cr(),
+      s = I(),
+      i = I(),
+      r = I([]),
+      o = I(0),
+      l = () => {
+        const c = s.value.getBoundingClientRect();
+        let f = t(),
+          u = c.width / 2 + c.left,
+          h = c.height / 2 + c.top;
+        if (!n.value) {
+          o.value = (o.value + 0.005) % 360;
+          const p = 300;
+          (f.x = p * Math.cos(o.value * 1.5)),
+            (f.y = p * Math.sin(o.value)),
+            (u = 0),
+            (h = 0);
+        }
+        r.value.forEach((p) => {
+          const w = p.dataset.parallaxValue;
+          let _, A;
+          if (!n.value) (_ = (f.x - u) * -w), (A = (f.y - h) * -w);
+          else {
+            const j = f.x - u,
+              R = f.y - h;
+            (_ = -(j * w * 2) / Math.log(Math.abs(j) + 2)),
+              (A = -(R * w * 2) / Math.log(Math.abs(R) + 2));
           }
-          r.value.forEach((p) => {
-            const w = p.dataset.parallaxValue;
-            let _, A;
-            if (!n.value) (_ = (f.x - u) * -w), (A = (f.y - h) * -w);
-            else {
-              const j = f.x - u,
-                R = f.y - h;
-              (_ = -(j * w * 2) / Math.log(Math.abs(j) + 2)),
-                (A = -(R * w * 2) / Math.log(Math.abs(R) + 2));
-            }
-            p.style.transform = `translateX(${_}px) translateY(${A}px)`;
-          });
-        };
-      return (
-        ge(() => {
-          (r.value = Array.from(s.value.getElementsByClassName("parallax"))),
-            (i.value = new Se(s.value)),
-            (i.value.tick = l),
-            i.value.autoAnimate();
-        }),
-        Fe(() => {
-          i.value.reset();
-        }),
-        (c, f) => (
-          k(),
-          O(
-            "div",
-            {
-              ref_key: "rootRef",
-              ref: s,
-              class: "parallax-wrapper h-full w-full",
-            },
-            [dt(c.$slots, "default")],
-            512
-          )
+          p.style.transform = `translateX(${_}px) translateY(${A}px)`;
+        });
+      };
+    return (
+      ge(() => {
+        (r.value = Array.from(s.value.getElementsByClassName("parallax"))),
+          (i.value = new Se(s.value)),
+          (i.value.tick = l),
+          i.value.autoAnimate();
+      }),
+      Fe(() => {
+        i.value.reset();
+      }),
+      (c, f) => (
+        k(),
+        O(
+          "div",
+          {
+            ref_key: "rootRef",
+            ref: s,
+            class: "parallax-wrapper h-full w-full",
+          },
+          [dt(c.$slots, "default")],
+          512
         )
-      );
-    },
+      )
+    );
   },
+},
   ha = {
     class:
       "h-full w-full relative overflow-hidden rounded-4xl text-white flex justify-center items-start md:items-end text-center p-4",
@@ -5769,46 +5768,46 @@ const ar = {
                 default: re(() => [
                   m("div", ha, [
                     n[0] ||
-                      (n[0] = m(
-                        "div",
-                        {
+                    (n[0] = m(
+                      "div",
+                      {
+                        class:
+                          "absolute h-full w-full bg-[url('/awards/sky.jpg')] bg-cover top-0 left-0 -z-10 overflow-visible",
+                      },
+                      [
+                        m("div", {
+                          "data-parallax-value": ".02",
                           class:
-                            "absolute h-full w-full bg-[url('/awards/sky.jpg')] bg-cover top-0 left-0 -z-10 overflow-visible",
-                        },
-                        [
-                          m("div", {
-                            "data-parallax-value": ".02",
-                            class:
-                              "parallax absolute top-2/5 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video w-[130dvw] bg-center bg-cover bg-[url('/awards/clouds.png')]",
-                          }),
-                          m("img", {
-                            src: fa,
-                            alt: "",
-                            "data-parallax-value": ".15",
-                            class:
-                              "parallax w-full absolute scale-200 -bottom-1/12 sm:scale-125 md:scale-150 lg:scale-125 lg:-bottom-1/3",
-                          }),
-                        ],
-                        -1
-                      )),
+                            "parallax absolute top-2/5 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video w-[130dvw] bg-center bg-cover bg-[url('/awards/clouds.png')]",
+                        }),
+                        m("img", {
+                          src: fa,
+                          alt: "",
+                          "data-parallax-value": ".15",
+                          class:
+                            "parallax w-full absolute scale-200 -bottom-1/12 sm:scale-125 md:scale-150 lg:scale-125 lg:-bottom-1/3",
+                        }),
+                      ],
+                      -1
+                    )),
                     m("div", pa, [
                       (k(!0),
-                      O(
-                        $,
-                        null,
-                        ce(
-                          q(da),
-                          (s) => (
-                            k(),
-                            O("div", ga, [
-                              m("span", ma, ee(s.date), 1),
-                              m("h1", va, ee(s.title), 1),
-                              m("p", null, ee(s.description), 1),
-                            ])
-                          )
-                        ),
-                        256
-                      )),
+                        O(
+                          $,
+                          null,
+                          ce(
+                            q(da),
+                            (s) => (
+                              k(),
+                              O("div", ga, [
+                                m("span", ma, ee(s.date), 1),
+                                m("h1", va, ee(s.title), 1),
+                                m("p", null, ee(s.description), 1),
+                              ])
+                            )
+                          ),
+                          256
+                        )),
                     ]),
                   ]),
                 ]),
@@ -5885,9 +5884,8 @@ const ar = {
           (o.value = parseFloat(
             getComputedStyle(l.value.parentElement.parentElement).padding
           )),
-            (r.value.style.height = `${
-              i.value.offsetHeight + j - 2 * o.value
-            }px`),
+            (r.value.style.height = `${i.value.offsetHeight + j - 2 * o.value
+              }px`),
             p(0, !0);
         },
         p = (_, A = !1) => {
@@ -5897,12 +5895,11 @@ const ar = {
               (j.getBoundingClientRect().top <
                 l.value.getBoundingClientRect().bottom &&
                 j.getBoundingClientRect().bottom >
-                  l.value.getBoundingClientRect().top)
+                l.value.getBoundingClientRect().top)
             ) {
               const R = Math.min(Math.max(-(_ + j.offsetTop), -200), 200);
-              j.style.transform = `translateZ(${-Math.abs(R)}px) rotateX(${
-                R / 3
-              }deg)`;
+              j.style.transform = `translateZ(${-Math.abs(R)}px) rotateX(${R / 3
+                }deg)`;
             }
           });
         },
@@ -5955,15 +5952,15 @@ const ar = {
                             [
                               dt(_.$slots, "content", { registerContainer: u }),
                               A[0] ||
-                                (A[0] = m(
-                                  "div",
-                                  {
-                                    class:
-                                      "absolute h-full w-full top-0 left-0 z-30 bg-linear-[white_0%,transparent_15%,transparent_85%,white_100%]",
-                                  },
-                                  null,
-                                  -1
-                                )),
+                              (A[0] = m(
+                                "div",
+                                {
+                                  class:
+                                    "absolute h-full w-full top-0 left-0 z-30 bg-linear-[white_0%,transparent_15%,transparent_85%,white_100%]",
+                                },
+                                null,
+                                -1
+                              )),
                             ],
                             512
                           ),
@@ -6049,28 +6046,28 @@ const Ia = ze(Sa, [["render", Ea]]),
           m("div", Ra, [
             m("div", Pa, [
               (k(),
-              O(
-                $,
-                null,
-                ce(5, (s) =>
-                  N(
-                    Ia,
-                    {
-                      class: he(
-                        s <= e.starsCount
-                          ? "text-yellow-500"
-                          : e.isDarkMode
-                          ? "text-transparent"
-                          : "text-white"
-                      ),
-                    },
-                    null,
-                    8,
-                    ["class"]
-                  )
-                ),
-                64
-              )),
+                O(
+                  $,
+                  null,
+                  ce(5, (s) =>
+                    N(
+                      Ia,
+                      {
+                        class: he(
+                          s <= e.starsCount
+                            ? "text-yellow-500"
+                            : e.isDarkMode
+                              ? "text-transparent"
+                              : "text-white"
+                        ),
+                      },
+                      null,
+                      8,
+                      ["class"]
+                    )
+                  ),
+                  64
+                )),
             ]),
             m(
               "span",
@@ -6131,43 +6128,43 @@ const Ia = ze(Sa, [["render", Ea]]),
                               },
                               [
                                 (k(!0),
-                                O(
-                                  $,
-                                  null,
-                                  ce(
-                                    q(ur),
-                                    (o, l) => (
-                                      k(),
-                                      O(
-                                        "div",
-                                        {
-                                          key: l,
-                                          class:
-                                            "testimonial-item w-full text-left flex flex-col gap-2 py-8 px-20",
-                                        },
-                                        [
-                                          N(
-                                            fr,
-                                            {
-                                              writerImage: o.writer_image,
-                                              writerPosition: o.writer_position,
-                                              starsCount: o.stars,
-                                            },
-                                            null,
-                                            8,
-                                            [
-                                              "writerImage",
-                                              "writerPosition",
-                                              "starsCount",
-                                            ]
-                                          ),
-                                          m("p", null, ee(o.description), 1),
-                                        ]
+                                  O(
+                                    $,
+                                    null,
+                                    ce(
+                                      q(ur),
+                                      (o, l) => (
+                                        k(),
+                                        O(
+                                          "div",
+                                          {
+                                            key: l,
+                                            class:
+                                              "testimonial-item w-full text-left flex flex-col gap-2 py-8 px-20",
+                                          },
+                                          [
+                                            N(
+                                              fr,
+                                              {
+                                                writerImage: o.writer_image,
+                                                writerPosition: o.writer_position,
+                                                starsCount: o.stars,
+                                              },
+                                              null,
+                                              8,
+                                              [
+                                                "writerImage",
+                                                "writerPosition",
+                                                "starsCount",
+                                              ]
+                                            ),
+                                            m("p", null, ee(o.description), 1),
+                                          ]
+                                        )
                                       )
-                                    )
-                                  ),
-                                  128
-                                )),
+                                    ),
+                                    128
+                                  )),
                               ],
                               512
                             ),
@@ -6217,51 +6214,51 @@ const Ia = ze(Sa, [["render", Ea]]),
             default: re(() => [
               m("div", ja, [
                 n[0] ||
-                  (n[0] = m(
-                    "div",
-                    {
-                      class:
-                        "absolute h-full w-full top-0 left-0 bg-[url('/backgrounds/sky.jpg')] bg-cover brightness-[.6] -z-10",
-                    },
-                    null,
-                    -1
-                  )),
+                (n[0] = m(
+                  "div",
+                  {
+                    class:
+                      "absolute h-full w-full top-0 left-0 bg-[url('/backgrounds/sky.jpg')] bg-cover brightness-[.6] -z-10",
+                  },
+                  null,
+                  -1
+                )),
                 m("div", La, [
                   (k(!0),
-                  O(
-                    $,
-                    null,
-                    ce(
-                      q(ur),
-                      (s, i) => (
-                        k(),
-                        O(
-                          "div",
-                          {
-                            key: i,
-                            class:
-                              "h-fit flex-1 p-4 flex flex-col items-start cursor-default text-left",
-                          },
-                          [
-                            N(
-                              fr,
-                              {
-                                writerImage: s.writer_image,
-                                writerPosition: s.writer_position,
-                                starsCount: s.stars,
-                                isDarkMode: !0,
-                              },
-                              null,
-                              8,
-                              ["writerImage", "writerPosition", "starsCount"]
-                            ),
-                            m("p", Da, ee(s.description), 1),
-                          ]
+                    O(
+                      $,
+                      null,
+                      ce(
+                        q(ur),
+                        (s, i) => (
+                          k(),
+                          O(
+                            "div",
+                            {
+                              key: i,
+                              class:
+                                "h-fit flex-1 p-4 flex flex-col items-start cursor-default text-left",
+                            },
+                            [
+                              N(
+                                fr,
+                                {
+                                  writerImage: s.writer_image,
+                                  writerPosition: s.writer_position,
+                                  starsCount: s.stars,
+                                  isDarkMode: !0,
+                                },
+                                null,
+                                8,
+                                ["writerImage", "writerPosition", "starsCount"]
+                              ),
+                              m("p", Da, ee(s.description), 1),
+                            ]
+                          )
                         )
-                      )
-                    ),
-                    128
-                  )),
+                      ),
+                      128
+                    )),
                 ]),
               ]),
             ]),
@@ -6355,104 +6352,104 @@ const Ia = ze(Sa, [["render", Ea]]),
                       },
                       [
                         f[1] ||
-                          (f[1] = m(
-                            "div",
-                            {
-                              class:
-                                "absolute h-full w-full top-0 left-0 rounded-4xl brightness-[.85] bg-[url('/contact/sky.jpeg')] bg-cover -z-10 overflow-hidden",
-                            },
-                            [
-                              m(
-                                "div",
-                                {
+                        (f[1] = m(
+                          "div",
+                          {
+                            class:
+                              "absolute h-full w-full top-0 left-0 rounded-4xl brightness-[.85] bg-[url('/contact/sky.jpeg')] bg-cover -z-10 overflow-hidden",
+                          },
+                          [
+                            m(
+                              "div",
+                              {
+                                class:
+                                  "h-full w-full flex justify-center items-end relative",
+                              },
+                              [
+                                m("img", {
+                                  src: Ha,
+                                  alt: "",
+                                  "data-parallax-value": ".005",
                                   class:
-                                    "h-full w-full flex justify-center items-end relative",
-                                },
-                                [
-                                  m("img", {
-                                    src: Ha,
-                                    alt: "",
-                                    "data-parallax-value": ".005",
-                                    class:
-                                      "absolute h-auto w-full scale-110 object-cover parallax",
-                                  }),
-                                  m("img", {
-                                    src: Ua,
-                                    alt: "",
-                                    "data-parallax-value": ".025",
-                                    class:
-                                      "absolute h-auto w-full translate-y-1/3 scale-110 object-cover parallax",
-                                  }),
-                                ]
-                              ),
-                            ],
-                            -1
-                          )),
+                                    "absolute h-auto w-full scale-110 object-cover parallax",
+                                }),
+                                m("img", {
+                                  src: Ua,
+                                  alt: "",
+                                  "data-parallax-value": ".025",
+                                  class:
+                                    "absolute h-auto w-full translate-y-1/3 scale-110 object-cover parallax",
+                                }),
+                              ]
+                            ),
+                          ],
+                          -1
+                        )),
                         m("div", Ja, [
                           (k(!0),
-                          O(
-                            $,
-                            null,
-                            ce(
-                              q(Na),
-                              (u, h) => (
-                                k(),
-                                O("div", { key: h, class: "h-full w-full" }, [
-                                  m("h2", Va, ee(h), 1),
-                                  m("ul", za, [
-                                    (k(!0),
-                                    O(
-                                      $,
-                                      null,
-                                      ce(
-                                        u,
-                                        (p, w) => (
-                                          k(),
-                                          O("li", { key: w, class: "w-fit" }, [
-                                            p.hidden
-                                              ? At("", !0)
-                                              : (k(),
-                                                te(
-                                                  yn,
-                                                  {
-                                                    key: 0,
-                                                    text: p.text,
-                                                    href: p.href,
-                                                    target: p.target,
-                                                  },
-                                                  null,
-                                                  8,
-                                                  ["text", "href", "target"]
-                                                )),
-                                          ])
-                                        )
-                                      ),
-                                      128
-                                    )),
-                                  ]),
-                                ])
-                              )
-                            ),
-                            128
-                          )),
+                            O(
+                              $,
+                              null,
+                              ce(
+                                q(Na),
+                                (u, h) => (
+                                  k(),
+                                  O("div", { key: h, class: "h-full w-full" }, [
+                                    m("h2", Va, ee(h), 1),
+                                    m("ul", za, [
+                                      (k(!0),
+                                        O(
+                                          $,
+                                          null,
+                                          ce(
+                                            u,
+                                            (p, w) => (
+                                              k(),
+                                              O("li", { key: w, class: "w-fit" }, [
+                                                p.hidden
+                                                  ? At("", !0)
+                                                  : (k(),
+                                                    te(
+                                                      yn,
+                                                      {
+                                                        key: 0,
+                                                        text: p.text,
+                                                        href: p.href,
+                                                        target: p.target,
+                                                      },
+                                                      null,
+                                                      8,
+                                                      ["text", "href", "target"]
+                                                    )),
+                                              ])
+                                            )
+                                          ),
+                                          128
+                                        )),
+                                    ]),
+                                  ])
+                                )
+                              ),
+                              128
+                            )),
                         ]),
                         f[2] ||
-                          (f[2] = m(
-                            "div",
-                            {
-                              class:
-                                "flex flex-col justify-center items-center text-[10dvw] leading-none w-full h-full font-rubik",
-                            },
-                            [
-                              m("h1", { class: "text-white" }, "Let's work"),
-                              m(
-                                "h1",
-                                { class: "text-red-custom z-10" },
-                                "together"
-                              ),
-                            ],
-                            -1
-                          )),
+                        (f[2] = m(
+                          "div",
+                          {
+                            class:
+                              "flex flex-col justify-center items-center text-[10dvw] leading-none w-full h-full font-rubik",
+                          },
+                          [
+                            m("h1", { class: "text-white" }, "Let's work"),
+                            m(
+                              "h1",
+                              { class: "text-red-custom z-10" },
+                              "together"
+                            ),
+                          ],
+                          -1
+                        )),
                         m(
                           "div",
                           {
@@ -6536,25 +6533,25 @@ const Ia = ze(Sa, [["render", Ea]]),
             null,
             [
               u[0] ||
-                (u[0] = m(
-                  "section",
-                  {
-                    id: "loading",
-                    class:
-                      "outline-[100dvw] outline-white rounded-[999px] bg-transparent h-0 w-0 fixed top-1/2 left-1/2 z-[100] -translate-1/2 flex items-center justify-center",
-                  },
-                  [
-                    m(
-                      "span",
-                      {
-                        class:
-                          "absolute font-ledger h-40 w-96 flex justify-center items-center",
-                      },
-                      "The paint is drying..."
-                    ),
-                  ],
-                  -1
-                )),
+              (u[0] = m(
+                "section",
+                {
+                  id: "loading",
+                  class:
+                    "outline-[100dvw] outline-white rounded-[999px] bg-transparent h-0 w-0 fixed top-1/2 left-1/2 z-[100] -translate-1/2 flex items-center justify-center",
+                },
+                [
+                  m(
+                    "span",
+                    {
+                      class:
+                        "absolute font-ledger h-40 w-96 flex justify-center items-center",
+                    },
+                    "The paint is drying..."
+                  ),
+                ],
+                -1
+              )),
               N(Fl),
               N(oc),
               N(uc),

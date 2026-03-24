@@ -10,7 +10,7 @@ function LoginPage({ onLogin }) {
   const [demoOTP, setDemoOTP] = useState('')
   const [driverName, setDriverName] = useState('')
   const [canResend, setCanResend] = useState(false)
-  
+
   const otpRefs = [useRef(), useRef(), useRef(), useRef()]
 
   useEffect(() => {
@@ -112,7 +112,7 @@ function LoginPage({ onLogin }) {
         {/* Logo */}
         <div className="text-center mb-8 animate-fadeIn">
           <div className="text-6xl mb-4">💧</div>
-          <h1 className="text-4xl font-bold text-white mb-2">JalRakshak Driver</h1>
+          <h1 className="text-4xl font-bold text-white mb-2">AquaSynergy Driver</h1>
           <p className="text-orange-100">Water Tanker Management</p>
         </div>
 
@@ -131,7 +131,7 @@ function LoginPage({ onLogin }) {
                   type="tel"
                   value={phone}
                   onChange={handlePhoneChange}
-                  placeholder="9876543210"
+                  placeholder="7507633352"
                   className="w-full px-4 py-4 text-xl border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none"
                   maxLength={10}
                 />
@@ -160,8 +160,8 @@ function LoginPage({ onLogin }) {
 
               <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-800 font-semibold mb-2">Demo Credentials:</p>
+                <p className="text-xs text-blue-700">📞 7507633352 (Saksham Wadhankar - Nagpur)</p>
                 <p className="text-xs text-blue-700">📞 9876543210 (Ramesh Patil - Latur)</p>
-                <p className="text-xs text-blue-700">📞 9321098765 (Ravi Thakur - Nagpur)</p>
               </div>
             </>
           ) : (
@@ -247,7 +247,7 @@ function LoginPage({ onLogin }) {
         </div>
 
         <div className="text-center mt-6 text-white text-sm">
-          <p>© 2025 JalRakshak | Powered by Real Data</p>
+          <p>© 2025 AquaSynergy | Powered by Real Data</p>
         </div>
       </div>
     </div>

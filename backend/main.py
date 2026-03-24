@@ -18,7 +18,7 @@ def init_db():
     finally:
         db.close()
 
-app = FastAPI(title="JalRakshak API", version="1.0.0")
+app = FastAPI(title="AQUASYNERGY API", version="1.0.0")
 
 @app.on_event("startup")
 def startup_event():
@@ -39,7 +39,7 @@ app.include_router(driver_auth.router)
 
 @app.get("/")
 def root():
-    return {"message": "JalRakshak API is running"}
+    return {"message": "AQUASYNERGY API is running"}
 
 @app.get("/stats")
 def get_stats():

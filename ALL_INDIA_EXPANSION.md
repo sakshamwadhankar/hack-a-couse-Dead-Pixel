@@ -1,8 +1,8 @@
-# 🇮🇳 ALL INDIA Expansion - JalRakshak
+# 🇮🇳 ALL INDIA Expansion - AQUASYNERGY
 
 ## 🎯 What's New
 
-JalRakshak now supports **ALL INDIAN DISTRICTS** with real IMD rainfall data!
+AQUASYNERGY now supports **ALL INDIAN DISTRICTS** with real IMD rainfall data!
 
 ### Before
 - ❌ Only 2 regions (Marathwada + Nagpur)
@@ -126,19 +126,19 @@ Every district has authentic IMD normal rainfall:
 
 ### 1. National Scale
 - Other projects: Limited to 1-2 cities
-- JalRakshak: **100+ districts across India**
+- AQUASYNERGY: **100+ districts across India**
 
 ### 2. Real Government Data
 - Other projects: Dummy/mock data
-- JalRakshak: **Real IMD rainfall for every district**
+- AQUASYNERGY: **Real IMD rainfall for every district**
 
 ### 3. Instant Expansion
 - Other projects: Need manual data entry
-- JalRakshak: **Auto-generates realistic data in seconds**
+- AQUASYNERGY: **Auto-generates realistic data in seconds**
 
 ### 4. Production Ready
 - Other projects: Proof of concept
-- JalRakshak: **Deploy to any Indian state immediately**
+- AQUASYNERGY: **Deploy to any Indian state immediately**
 
 ---
 
@@ -172,7 +172,7 @@ Add more states by simply updating `INDIA_DISTRICTS_DATA`:
 
 **For Judges/Investors:**
 
-1. "JalRakshak now works for ALL OF INDIA!"
+1. "AQUASYNERGY now works for ALL OF INDIA!"
 2. Select **Rajasthan** → **Jaisalmer** (driest district)
 3. Click "Load District Data"
 4. Show generated villages with 165mm rainfall
@@ -195,4 +195,4 @@ Add more states by simply updating `INDIA_DISTRICTS_DATA`:
 
 ---
 
-**JalRakshak: From Maharashtra to ALL INDIA! 🇮🇳💧**
+**AQUASYNERGY: From Maharashtra to ALL INDIA! 🇮🇳💧**

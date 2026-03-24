@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo    JalRakshak Driver - Android Setup
+echo    AQUASYNERGY Driver - Android Setup
 echo ================================================
 echo.
 

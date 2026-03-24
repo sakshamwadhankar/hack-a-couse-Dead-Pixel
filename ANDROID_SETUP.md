@@ -1,4 +1,4 @@
-# 📱 JalRakshak Driver - Android App Setup
+# 📱 AQUASYNERGY Driver - Android App Setup
 
 Complete guide to convert the PWA to a native Android app using Capacitor.
 
@@ -205,8 +205,8 @@ android:usesCleartextTraffic="true"
 
 ```json
 {
-  "appId": "com.deadpixel.jalrakshak.driver",
-  "appName": "JalRakshak Driver",
+  "appId": "com.deadpixel.AQUASYNERGY.driver",
+  "appName": "AQUASYNERGY Driver",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",
@@ -221,8 +221,8 @@ android:usesCleartextTraffic="true"
 Located at: `frontend-driver/android/app/src/main/AndroidManifest.xml`
 
 Key settings:
-- App name: JalRakshak Driver
-- Package: com.deadpixel.jalrakshak.driver
+- App name: AQUASYNERGY Driver
+- Package: com.deadpixel.AQUASYNERGY.driver
 - Permissions: Internet, Camera, Storage
 - Cleartext traffic: Enabled (for local dev)
 
@@ -246,7 +246,7 @@ Located at: `frontend-driver/android/app/src/main/res/values/colors.xml`
 
 Edit `android/app/src/main/res/values/strings.xml`:
 ```xml
-<string name="app_name">JalRakshak Driver</string>
+<string name="app_name">AQUASYNERGY Driver</string>
 ```
 
 ### Change App Icon
@@ -327,7 +327,7 @@ Edit `capacitor.config.json`:
 
 ```bash
 cd android/app
-keytool -genkey -v -keystore jalrakshak-driver.keystore -alias jalrakshak -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -v -keystore AQUASYNERGY-driver.keystore -alias AQUASYNERGY -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 ### Step 2: Configure Signing
@@ -336,8 +336,8 @@ Create `android/key.properties`:
 ```properties
 storePassword=your_password
 keyPassword=your_password
-keyAlias=jalrakshak
-storeFile=jalrakshak-driver.keystore
+keyAlias=AQUASYNERGY
+storeFile=AQUASYNERGY-driver.keystore
 ```
 
 ### Step 3: Build Release APK
@@ -408,7 +408,7 @@ android:usesCleartextTraffic="false"
 
 And use HTTPS API URL:
 ```javascript
-return "https://api.jalrakshak.com"
+return "https://api.AQUASYNERGY.com"
 ```
 
 ---
@@ -479,4 +479,4 @@ npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@late
 
 ---
 
-**Built with ❤️ for JalRakshak | Hack A Cause 2025**
+**Built with ❤️ for AQUASYNERGY | Hack A Cause 2025**

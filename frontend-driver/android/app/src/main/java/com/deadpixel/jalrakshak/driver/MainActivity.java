@@ -1,5 +1,6 @@
-package com.deadpixel.jalrakshak.driver;
+package com.deadpixel.AQUASYNERGY.driver;
 
 import com.getcapacitor.BridgeActivity;
 
-public class MainActivity extends BridgeActivity {}
+public class MainActivity extends BridgeActivity {
+}

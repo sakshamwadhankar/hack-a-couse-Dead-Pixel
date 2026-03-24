@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.deadpixel.jalrakshak.driver"
+    namespace "com.deadpixel.AQUASYNERGY.driver"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.deadpixel.jalrakshak.driver"
+        applicationId "com.deadpixel.AQUASYNERGY.driver"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

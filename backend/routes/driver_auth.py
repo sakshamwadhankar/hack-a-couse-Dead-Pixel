@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from datetime import datetime, timedelta
 from typing import Optional
 import string
+import random
 from otp_service import generate_otp, send_otp_sms, validate_phone_number
 from dotenv import load_dotenv
 import os
@@ -107,6 +108,8 @@ def send_otp(request: SendOTPRequest, db: Session = Depends(get_db)):
 @router.post("/verify-otp")
 def verify_otp(request: VerifyOTPRequest, db: Session = Depends(get_db)):
     """Verify OTP and create session"""
+    print(f"🔍 Verifying OTP for phone: {request.phone}, OTP: {request.otp}")
+    
     # Find latest unused OTP for this phone
     otp_record = db.query(DriverOTP).filter(
         DriverOTP.phone == request.phone,
@@ -115,17 +118,31 @@ def verify_otp(request: VerifyOTPRequest, db: Session = Depends(get_db)):
     ).order_by(DriverOTP.created_at.desc()).first()
     
     if not otp_record:
+        print(f"❌ No valid OTP found for {request.phone}")
         raise HTTPException(status_code=401, detail="OTP expired or not found")
     
-    # Check if OTP matches
-    if otp_record.otp != request.otp:
+    print(f"✅ Found OTP record: {otp_record.otp} (type: {type(otp_record.otp)})")
+    print(f"📥 Received OTP: {request.otp} (type: {type(request.otp)})")
+    
+    # Check if OTP matches (ensure both are strings and stripped)
+    stored_otp = str(otp_record.otp).strip()
+    received_otp = str(request.otp).strip()
+    
+    if stored_otp != received_otp:
+        print(f"❌ OTP mismatch: stored='{stored_otp}' vs received='{received_otp}'")
         raise HTTPException(status_code=401, detail="Invalid OTP")
+    
+    print(f"✅ OTP matched!")
     
     # Mark OTP as used
     otp_record.is_used = True
     
     # Get driver
     driver = db.query(Driver).filter(Driver.phone == request.phone).first()
+    
+    if not driver:
+        print(f"❌ Driver not found for phone: {request.phone}")
+        raise HTTPException(status_code=404, detail="Driver not found")
     
     # Generate session token
     token = ''.join(random.choices(string.ascii_letters + string.digits, k=32))
@@ -139,6 +156,8 @@ def verify_otp(request: VerifyOTPRequest, db: Session = Depends(get_db)):
     )
     db.add(session)
     db.commit()
+    
+    print(f"✅ Session created for driver: {driver.name}")
     
     return {
         "success": True,

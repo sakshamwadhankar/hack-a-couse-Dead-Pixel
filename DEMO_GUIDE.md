@@ -1,4 +1,4 @@
-# 🎯 JalRakshak Demo Guide
+# 🎯 AQUASYNERGY Demo Guide
 
 ## 🚀 Quick Start (For Judges)
 
@@ -26,7 +26,7 @@ npm run dev
 ## 🎬 2-Minute Demo Script
 
 ### Opening (15 seconds)
-"This is JalRakshak - an AI-powered drought management system for Marathwada. We're monitoring 15 villages across 5 districts in real-time."
+"This is AQUASYNERGY - an AI-powered drought management system for Marathwada. We're monitoring 15 villages across 5 districts in real-time."
 
 ### Dashboard Demo (30 seconds)
 1. Point to the map: "Red villages are in critical drought stress"
@@ -53,7 +53,7 @@ npm run dev
 4. Show table: "Sortable, searchable data"
 
 ### Closing (5 seconds)
-"One click allocates tankers intelligently. Drivers get routes. Sarpanch gets updates. Collector has full accountability. That's JalRakshak."
+"One click allocates tankers intelligently. Drivers get routes. Sarpanch gets updates. Collector has full accountability. That's AQUASYNERGY."
 
 ---
 
@@ -136,7 +136,7 @@ npm run dev
 ### Database issues?
 ```bash
 cd backend
-del jalrakshak.db
+del AQUASYNERGY.db
 py seed_data.py
 ```
 
@@ -215,6 +215,6 @@ After demo:
 
 ## 🚀 You're Ready!
 
-Remember: You built a complete, production-ready system that solves a real problem. Be confident, be proud, and show them what JalRakshak can do!
+Remember: You built a complete, production-ready system that solves a real problem. Be confident, be proud, and show them what AQUASYNERGY can do!
 
 **Good luck! 🏆**

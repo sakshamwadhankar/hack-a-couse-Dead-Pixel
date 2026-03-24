@@ -100,7 +100,7 @@ function AssignmentsPage({ onLogout }) {
           <div className="flex items-center space-x-3">
             <div className="text-3xl">🚛</div>
             <div>
-              <h1 className="text-xl font-bold">JalRakshak Driver</h1>
+              <h1 className="text-xl font-bold">AquaSynergy Driver</h1>
               <p className="text-sm text-orange-100">{driverInfo?.name}</p>
             </div>
           </div>

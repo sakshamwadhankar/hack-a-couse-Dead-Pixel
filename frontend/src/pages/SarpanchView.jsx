@@ -131,7 +131,7 @@ function SarpanchView() {
     if (activeAssignment) {
       messages.push({
         time: new Date(activeAssignment.assigned_at).toLocaleTimeString(),
-        text: `JalRakshak: Tanker ${activeAssignment.tanker?.vehicle_number} assigned to ${selectedVillage.name}. Expected arrival in ${activeAssignment.estimated_arrival_minutes} mins. -District Water Authority`
+        text: `AquaSynergy: Tanker ${activeAssignment.tanker?.vehicle_number} assigned to ${selectedVillage.name}. Expected arrival in ${activeAssignment.estimated_arrival_minutes} mins. -District Water Authority`
       })
     }
     return messages

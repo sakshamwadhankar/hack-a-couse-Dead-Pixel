@@ -1,12 +1,12 @@
-# JalRakshak – Complete Project Description 💧
+# AQUASYNERGY – Complete Project Description 💧
 
 ---
 
-## What Is JalRakshak?
+## What Is AQUASYNERGY?
 
-JalRakshak is an **AI-powered Drought Warning and Smart Water Tanker Management System** built for India. The name means "Water Protector" in Hindi. It solves one of India's most recurring crises – every summer, thousands of villages in Maharashtra and across India face severe water shortage, and the government's response is always **reactive, manual, and corrupt.**
+AQUASYNERGY is an **AI-powered Drought Warning and Smart Water Tanker Management System** built for India. The name means "Water Protector" in Hindi. It solves one of India's most recurring crises – every summer, thousands of villages in Maharashtra and across India face severe water shortage, and the government's response is always **reactive, manual, and corrupt.**
 
-JalRakshak shifts this from **crisis management to prevention.**
+AQUASYNERGY shifts this from **crisis management to prevention.**
 
 ---
 
@@ -21,7 +21,7 @@ Right now in every drought-affected district of India, this is the reality:
 - No data, no accountability, no early warning
 - Crores of government money wasted on inefficient tanker routes
 
-**JalRakshak replaces this entire broken system with one intelligent platform.**
+**AQUASYNERGY replaces this entire broken system with one intelligent platform.**
 
 ---
 
@@ -162,7 +162,7 @@ The face of the application. Runs on port 5173.
 
 ## Real Data Used
 
-This is what separates JalRakshak from other hackathon projects:
+This is what separates AQUASYNERGY from other hackathon projects:
 
 **Rainfall Data**
 - Source: Open-Meteo API (live, no key needed)

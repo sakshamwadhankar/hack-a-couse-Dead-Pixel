@@ -1,6 +1,6 @@
 # 📦 Build APK - Step by Step Guide
 
-Android Studio is now opening with your JalRakshak Driver project!
+Android Studio is now opening with your AQUASYNERGY Driver project!
 
 ---
 
@@ -69,7 +69,7 @@ frontend-driver/android/app/build/outputs/apk/release/app-release-unsigned.apk
 
 ```bash
 cd frontend-driver/android/app
-keytool -genkey -v -keystore jalrakshak-driver.keystore -alias jalrakshak -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -v -keystore AQUASYNERGY-driver.keystore -alias AQUASYNERGY -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 **Enter:**
@@ -85,8 +85,8 @@ Create `frontend-driver/android/key.properties`:
 ```properties
 storePassword=your_password_here
 keyPassword=your_password_here
-keyAlias=jalrakshak
-storeFile=jalrakshak-driver.keystore
+keyAlias=AQUASYNERGY
+storeFile=AQUASYNERGY-driver.keystore
 ```
 
 ### Step 3: Update build.gradle
@@ -278,7 +278,7 @@ adb install frontend-driver/android/app/build/outputs/apk/debug/app-debug.apk
 
 Edit `frontend-driver/android/app/src/main/res/values/strings.xml`:
 ```xml
-<string name="app_name">JalRakshak Driver</string>
+<string name="app_name">AQUASYNERGY Driver</string>
 ```
 
 ### Change App Icon
@@ -300,7 +300,7 @@ Use: https://romannurik.github.io/AndroidAssetStudio/
 Edit `frontend-driver/capacitor.config.json`:
 ```json
 {
-  "appId": "com.deadpixel.jalrakshak.driver"
+  "appId": "com.deadpixel.AQUASYNERGY.driver"
 }
 ```
 
@@ -409,7 +409,7 @@ adb devices
 
 ---
 
-**Built with ❤️ for JalRakshak | Hack A Cause 2025**
+**Built with ❤️ for AQUASYNERGY | Hack A Cause 2025**
 
 **Team: Dead Pixel**
 

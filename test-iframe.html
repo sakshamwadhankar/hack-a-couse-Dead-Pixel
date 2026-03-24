@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Iframe</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #ff6666;
+        }
+        .iframe-container {
+            width: 100%;
+            height: 90vh;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Iframe Test - AQUASYNERGY Apps</h1>
+        
+        <div class="buttons">
+            <button onclick="loadApp('http://localhost:5176/')">🗺️ Collector (5176)</button>
+            <button onclick="loadApp('http://localhost:5177/')">🚛 Driver (5177)</button>
+            <button onclick="loadApp('http://localhost:8000/')">⚙️ Backend (8000)</button>
+        </div>
+        
+        <div class="iframe-container">
+            <iframe id="test-frame" src="http://localhost:5176/"></iframe>
+        </div>
+    </div>
+    
+    <script>
+        function loadApp(url) {
+            const iframe = document.getElementById('test-frame');
+            iframe.src = url;
+            console.log('Loading:', url);
+        }
+        
+        // Log when iframe loads
+        document.getElementById('test-frame').addEventListener('load', function() {
+            console.log('Iframe loaded successfully!');
+        });
+        
+        // Log any errors
+        document.getElementById('test-frame').addEventListener('error', function(e) {
+            console.error('Iframe error:', e);
+        });
+    </script>
+</body>
+</html>

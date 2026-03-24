@@ -257,7 +257,7 @@ def seed_database():
         nagpur_tankers = [
             Tanker(
                 vehicle_number="TN-NGP-001",
-                driver_name="Ravi Thakur",
+                driver_name="Saksham Wadhankar",
                 driver_phone="7507633352",
                 capacity_liters=11000,
                 status="available",
@@ -314,7 +314,7 @@ def seed_database():
                 is_active=True
             ),
             Driver(
-                name="Saksham",
+                name="Saksham Wadhankar",
                 phone="7507633352",
                 vehicle_number="TN-NGP-001",
                 district="Nagpur",

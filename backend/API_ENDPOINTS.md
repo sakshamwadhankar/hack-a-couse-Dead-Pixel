@@ -1,4 +1,4 @@
-# JalRakshak API Endpoints
+# AQUASYNERGY API Endpoints
 
 ## Villages API
 

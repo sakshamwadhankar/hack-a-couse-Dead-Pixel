@@ -1,6 +1,6 @@
 {
-  "appId": "com.deadpixel.jalrakshak.driver",
-  "appName": "JalRakshak Driver",
+  "appId": "com.deadpixel.aquasynergy.driver",
+  "appName": "AquaSynergy Driver",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",

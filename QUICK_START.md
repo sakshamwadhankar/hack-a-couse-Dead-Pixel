@@ -1,4 +1,4 @@
-# 🚀 JalRakshak - Quick Start Guide
+# 🚀 AQUASYNERGY - Quick Start Guide
 
 ## ✅ Everything is Ready!
 
@@ -227,7 +227,7 @@ npm run build
 ## 📁 Project Structure
 
 ```
-JalRakshak/
+AQUASYNERGY/
 ├── backend/                 # FastAPI backend
 │   ├── main.py             # Main API server
 │   ├── otp_service.py      # Twilio SMS
@@ -317,7 +317,7 @@ npx cap open android
 
 ---
 
-**Built with ❤️ for JalRakshak | Hack A Cause 2025**
+**Built with ❤️ for AQUASYNERGY | Hack A Cause 2025**
 
 **Team: Dead Pixel**
 

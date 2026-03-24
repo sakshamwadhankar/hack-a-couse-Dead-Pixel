@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo    Starting JalRakshak - Complete System
+echo    Starting AQUASYNERGY - Complete System
 echo ================================================
 echo.
 
@@ -10,15 +10,15 @@ echo.
 
 echo [2/4] Starting Backend API Server...
 echo (Running on all network interfaces for Android access)
-start "JalRakshak Backend" cmd /k "cd backend && py -m uvicorn main:app --host 0.0.0.0 --reload --port 8000"
+start "AQUASYNERGY Backend" cmd /k "cd backend && py -m uvicorn main:app --host 0.0.0.0 --reload --port 8000"
 timeout /t 3 /nobreak >nul
 
 echo [3/4] Starting Collector Dashboard...
-start "JalRakshak Frontend" cmd /k "cd frontend && npm run dev"
+start "AQUASYNERGY Frontend" cmd /k "cd frontend && npm run dev"
 timeout /t 2 /nobreak >nul
 
 echo [4/4] Starting Driver Web App...
-start "JalRakshak Driver" cmd /k "cd frontend-driver && npm run dev -- --port 5174 --host"
+start "AQUASYNERGY Driver" cmd /k "cd frontend-driver && npm run dev -- --port 5174 --host"
 timeout /t 2 /nobreak >nul
 
 echo.

@@ -57,24 +57,60 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
     }
   }
 
-  const getStatusColor = (status) => {
+  const getStatusStyle = (status) => {
     switch (status) {
-      case 'available': return 'bg-green-100 text-green-800'
-      case 'dispatched': return 'bg-orange-100 text-orange-800'
-      case 'returning': return 'bg-blue-100 text-blue-800'
-      default: return 'bg-gray-100 text-gray-800'
+      case 'available': 
+        return { bg: 'rgba(34, 197, 94, 0.2)', color: '#22c55e', border: 'rgba(34, 197, 94, 0.3)' }
+      case 'dispatched': 
+        return { bg: 'rgba(249, 115, 22, 0.2)', color: '#f97316', border: 'rgba(249, 115, 22, 0.3)' }
+      case 'returning': 
+        return { bg: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa', border: 'rgba(59, 130, 246, 0.3)' }
+      default: 
+        return { bg: 'rgba(255, 255, 255, 0.1)', color: 'rgba(255,255,255,0.7)', border: 'rgba(255, 255, 255, 0.2)' }
     }
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4">
-      <h3 className="text-xl font-semibold mb-4 text-gray-800">Quick Actions</h3>
+    <div style={{
+      background: 'rgba(0, 0, 0, 0.7)',
+      backdropFilter: 'blur(20px)',
+      border: '1px solid rgba(255, 255, 255, 0.2)',
+      borderRadius: '1.5rem',
+      padding: '1.5rem',
+      boxShadow: '0 10px 40px rgba(0,0,0,0.5)'
+    }}>
+      <h3 style={{
+        fontSize: '1.25rem',
+        fontWeight: 600,
+        marginBottom: '1rem',
+        color: 'white',
+        fontFamily: 'var(--font-heading)',
+        textTransform: 'uppercase',
+        letterSpacing: '0.05em'
+      }}>
+        Quick Actions
+      </h3>
       
       <div className="space-y-3 mb-6">
         <button
           onClick={refreshLiveData}
           disabled={refreshing}
-          className="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition font-semibold flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{
+            width: '100%',
+            background: refreshing ? 'rgba(34, 197, 94, 0.5)' : 'rgba(34, 197, 94, 0.2)',
+            border: '1px solid rgba(34, 197, 94, 0.5)',
+            color: 'white',
+            padding: '0.75rem 1rem',
+            borderRadius: '0.75rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: refreshing ? 'not-allowed' : 'pointer',
+            transition: 'all 0.3s'
+          }}
+          onMouseEnter={(e) => !refreshing && (e.target.style.background = 'rgba(34, 197, 94, 0.3)')}
+          onMouseLeave={(e) => !refreshing && (e.target.style.background = 'rgba(34, 197, 94, 0.2)')}
         >
           {refreshing ? (
             <>
@@ -89,7 +125,22 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
         <button
           onClick={autoAllocate}
           disabled={allocating}
-          className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition font-semibold flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{
+            width: '100%',
+            background: allocating ? 'rgba(255, 68, 68, 0.5)' : '#ff4444',
+            border: 'none',
+            color: 'white',
+            padding: '0.75rem 1rem',
+            borderRadius: '0.75rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: allocating ? 'not-allowed' : 'pointer',
+            transition: 'all 0.3s'
+          }}
+          onMouseEnter={(e) => !allocating && (e.target.style.background = '#cc0000')}
+          onMouseLeave={(e) => !allocating && (e.target.style.background = '#ff4444')}
         >
           <Truck className="mr-2" size={20} />
           {allocating ? 'Allocating...' : '🚛 Auto-Allocate Tankers'}
@@ -97,7 +148,22 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
 
         <button
           onClick={generateAlerts}
-          className="w-full bg-orange-600 text-white py-3 px-4 rounded-lg hover:bg-orange-700 transition font-semibold flex items-center justify-center"
+          style={{
+            width: '100%',
+            background: 'rgba(249, 115, 22, 0.2)',
+            border: '1px solid rgba(249, 115, 22, 0.5)',
+            color: 'white',
+            padding: '0.75rem 1rem',
+            borderRadius: '0.75rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            transition: 'all 0.3s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = 'rgba(249, 115, 22, 0.3)'}
+          onMouseLeave={(e) => e.target.style.background = 'rgba(249, 115, 22, 0.2)'}
         >
           <AlertTriangle className="mr-2" size={20} />
           ⚠️ Generate Alerts
@@ -105,7 +171,22 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
 
         <button
           onClick={() => setShowStats(!showStats)}
-          className="w-full bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition font-semibold flex items-center justify-center"
+          style={{
+            width: '100%',
+            background: 'rgba(168, 85, 247, 0.2)',
+            border: '1px solid rgba(168, 85, 247, 0.5)',
+            color: 'white',
+            padding: '0.75rem 1rem',
+            borderRadius: '0.75rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            transition: 'all 0.3s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = 'rgba(168, 85, 247, 0.3)'}
+          onMouseLeave={(e) => e.target.style.background = 'rgba(168, 85, 247, 0.2)'}
         >
           <BarChart3 className="mr-2" size={20} />
           📊 Village Stats
@@ -114,37 +195,45 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
       </div>
 
       {showStats && stats && (
-        <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4 mb-6">
-          <h4 className="font-semibold text-purple-900 mb-3">System Statistics</h4>
+        <div style={{
+          background: 'rgba(168, 85, 247, 0.1)',
+          border: '1px solid rgba(168, 85, 247, 0.3)',
+          borderRadius: '0.75rem',
+          padding: '1rem',
+          marginBottom: '1.5rem'
+        }}>
+          <h4 style={{ fontWeight: 600, color: '#a855f7', marginBottom: '0.75rem' }}>
+            System Statistics
+          </h4>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-700">Total Villages:</span>
-              <span className="font-semibold">{stats.total_villages}</span>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>Total Villages:</span>
+              <span style={{ fontWeight: 600, color: 'white' }}>{stats.total_villages}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-700">Critical:</span>
-              <span className="font-semibold text-red-600">{stats.critical_count}</span>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>Critical:</span>
+              <span style={{ fontWeight: 600, color: '#ff4444' }}>{stats.critical_count}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-700">High Risk:</span>
-              <span className="font-semibold text-orange-600">{stats.high_count}</span>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>High Risk:</span>
+              <span style={{ fontWeight: 600, color: '#f97316' }}>{stats.high_count}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-700">Moderate:</span>
-              <span className="font-semibold text-yellow-600">{stats.moderate_count}</span>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>Moderate:</span>
+              <span style={{ fontWeight: 600, color: '#eab308' }}>{stats.moderate_count}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-700">Safe:</span>
-              <span className="font-semibold text-green-600">{stats.safe_count}</span>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>Safe:</span>
+              <span style={{ fontWeight: 600, color: '#22c55e' }}>{stats.safe_count}</span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-purple-300">
-              <span className="text-gray-700">Average WSI:</span>
-              <span className="font-semibold">{stats.avg_wsi}</span>
+            <div className="flex justify-between pt-2" style={{ borderTop: '1px solid rgba(168, 85, 247, 0.3)' }}>
+              <span style={{ color: 'rgba(255,255,255,0.7)' }}>Average WSI:</span>
+              <span style={{ fontWeight: 600, color: 'white' }}>{stats.avg_wsi}</span>
             </div>
             {stats.most_stressed_village && (
-              <div className="pt-2 border-t border-purple-300">
-                <span className="text-gray-700">Most Stressed:</span>
-                <div className="font-semibold text-red-600">
+              <div className="pt-2" style={{ borderTop: '1px solid rgba(168, 85, 247, 0.3)' }}>
+                <span style={{ color: 'rgba(255,255,255,0.7)' }}>Most Stressed:</span>
+                <div style={{ fontWeight: 600, color: '#ff4444' }}>
                   {stats.most_stressed_village.name} ({stats.most_stressed_village.wsi})
                 </div>
               </div>
@@ -154,22 +243,47 @@ function QuickActions({ tankers, stats, onRefresh, showToast }) {
       )}
 
       <div>
-        <h4 className="font-semibold text-gray-800 mb-3">Live Tanker Status</h4>
+        <h4 style={{ fontWeight: 600, color: 'white', marginBottom: '0.75rem' }}>
+          Live Tanker Status
+        </h4>
         <div className="space-y-2 max-h-[300px] overflow-y-auto">
-          {tankers.map(tanker => (
-            <div
-              key={tanker.id}
-              className="flex items-center justify-between p-2 bg-gray-50 rounded-lg border border-gray-200"
-            >
-              <div className="flex-1">
-                <p className="font-semibold text-sm text-gray-800">{tanker.vehicle_number}</p>
-                <p className="text-xs text-gray-600">{tanker.driver_name}</p>
+          {tankers.map(tanker => {
+            const statusStyle = getStatusStyle(tanker.status)
+            return (
+              <div
+                key={tanker.id}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '0.5rem',
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '0.5rem',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                }}
+              >
+                <div className="flex-1">
+                  <p style={{ fontWeight: 600, fontSize: '0.875rem', color: 'white' }}>
+                    {tanker.vehicle_number}
+                  </p>
+                  <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)' }}>
+                    {tanker.driver_name}
+                  </p>
+                </div>
+                <span style={{
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '9999px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  background: statusStyle.bg,
+                  color: statusStyle.color,
+                  border: `1px solid ${statusStyle.border}`
+                }}>
+                  {tanker.status.toUpperCase()}
+                </span>
               </div>
-              <span className={`px-2 py-1 rounded-full text-xs font-semibold ${getStatusColor(tanker.status)}`}>
-                {tanker.status.toUpperCase()}
-              </span>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@ def send_otp_sms(phone_number: str, otp: str, driver_name: str):
     Falls back to console in DEMO_MODE.
     """
     message = (
-        f"JalRakshak Driver App\n"
+        f"AQUASYNERGY Driver App\n"
         f"Hello {driver_name}!\n"
         f"Your OTP is: {otp}\n"
         f"Valid for 10 minutes.\n"

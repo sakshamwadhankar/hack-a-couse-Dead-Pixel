@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { Droplets, MapPin, ArrowRight, Loader } from 'lucide-react'
+import { useDistrict } from '../context/DistrictContext'
 
 const API_URL = 'http://localhost:8000'
 
 function DistrictSelect() {
   const navigate = useNavigate()
+  const { setDistrict, clearDistrict } = useDistrict()
   const [states, setStates] = useState([])
   const [selectedState, setSelectedState] = useState('')
   const [selectedDistrict, setSelectedDistrict] = useState('')
@@ -45,7 +47,7 @@ function DistrictSelect() {
 
     setLoading(true)
 
-    // Save to localStorage
+    // Save to context (which also saves to localStorage)
     const districtInfo = {
       state: selectedState,
       district: selectedDistrict,
@@ -55,7 +57,7 @@ function DistrictSelect() {
       village_count: districtData.village_count,
       enteredAt: new Date().toISOString()
     }
-    localStorage.setItem('selectedDistrict', JSON.stringify(districtInfo))
+    setDistrict(districtInfo)
 
     // If no villages, load from OSM
     if (districtData.village_count === 0) {
@@ -80,34 +82,80 @@ function DistrictSelect() {
   const currentStateDistricts = states.find(s => s.name === selectedState)?.districts || []
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-700 to-blue-500 flex items-center justify-center p-6">
+    <div className="min-h-screen flex items-center justify-center p-6" style={{
+      background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%)'
+    }}>
       <div className="max-w-2xl w-full">
         {/* Logo and Title */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <Droplets size={64} className="text-white" />
+            <Droplets size={64} style={{ color: '#ff4444' }} />
           </div>
-          <h1 className="text-5xl font-bold text-white mb-2">JalRakshak</h1>
-          <p className="text-blue-100 text-lg">Powered by real-time water data across India</p>
+          <h1 style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: '3.5rem',
+            fontWeight: 700,
+            color: 'white',
+            marginBottom: '0.5rem'
+          }}>
+            AquaSynergy
+          </h1>
+          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.125rem' }}>
+            Powered by real-time water data across India
+          </p>
         </div>
 
         {/* Selection Card */}
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">Select Your District</h2>
+        <div style={{
+          background: 'rgba(255, 255, 255, 0.05)',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          borderRadius: '1.5rem',
+          padding: '2rem',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+        }}>
+          <h2 style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: '1.875rem',
+            fontWeight: 700,
+            color: 'white',
+            marginBottom: '1.5rem',
+            textAlign: 'center'
+          }}>
+            Select Your District
+          </h2>
 
           {/* State Selection */}
           <div className="mb-6">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label style={{
+              display: 'block',
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              color: 'rgba(255,255,255,0.9)',
+              marginBottom: '0.5rem'
+            }}>
               Step 1: Select State
             </label>
             <select
               value={selectedState}
               onChange={(e) => handleStateChange(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-lg"
+              style={{
+                width: '100%',
+                padding: '0.75rem 1rem',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '2px solid rgba(255, 255, 255, 0.2)',
+                borderRadius: '0.75rem',
+                color: 'white',
+                fontSize: '1.125rem',
+                outline: 'none',
+                transition: 'all 0.3s'
+              }}
+              onFocus={(e) => e.target.style.borderColor = '#ff4444'}
+              onBlur={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.2)'}
             >
-              <option value="">Choose a state...</option>
+              <option value="" style={{ background: '#1a1a2e', color: 'white' }}>Choose a state...</option>
               {states.map(state => (
-                <option key={state.name} value={state.name}>
+                <option key={state.name} value={state.name} style={{ background: '#1a1a2e', color: 'white' }}>
                   🇮🇳 {state.name} ({state.districts.length} districts)
                 </option>
               ))}
@@ -117,17 +165,35 @@ function DistrictSelect() {
           {/* District Selection */}
           {selectedState && (
             <div className="mb-6 animate-fadeIn">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label style={{
+                display: 'block',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                color: 'rgba(255,255,255,0.9)',
+                marginBottom: '0.5rem'
+              }}>
                 Step 2: Select District
               </label>
               <select
                 value={selectedDistrict}
                 onChange={(e) => handleDistrictChange(e.target.value)}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-lg"
+                style={{
+                  width: '100%',
+                  padding: '0.75rem 1rem',
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  border: '2px solid rgba(255, 255, 255, 0.2)',
+                  borderRadius: '0.75rem',
+                  color: 'white',
+                  fontSize: '1.125rem',
+                  outline: 'none',
+                  transition: 'all 0.3s'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#ff4444'}
+                onBlur={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.2)'}
               >
-                <option value="">Choose a district...</option>
+                <option value="" style={{ background: '#1a1a2e', color: 'white' }}>Choose a district...</option>
                 {currentStateDistricts.map(district => (
-                  <option key={district.name} value={district.name}>
+                  <option key={district.name} value={district.name} style={{ background: '#1a1a2e', color: 'white' }}>
                     📍 {district.name} ({district.village_count} villages)
                   </option>
                 ))}
@@ -138,65 +204,82 @@ function DistrictSelect() {
           {/* Quick Select Buttons */}
           {!selectedDistrict && (
             <div className="mb-6 animate-fadeIn">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label style={{
+                display: 'block',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                color: 'rgba(255,255,255,0.9)',
+                marginBottom: '0.5rem'
+              }}>
                 Quick Demo Districts
               </label>
               <div className="grid grid-cols-3 gap-3">
-                <button
-                  onClick={() => {
-                    handleStateChange('Maharashtra')
-                    setTimeout(() => handleDistrictChange('Nagpur'), 100)
-                  }}
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-lg hover:from-blue-600 hover:to-blue-700 transition font-semibold text-sm"
-                >
-                  🎯 Try Nagpur
-                </button>
-                <button
-                  onClick={() => {
-                    handleStateChange('Maharashtra')
-                    setTimeout(() => handleDistrictChange('Latur'), 100)
-                  }}
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-lg hover:from-blue-600 hover:to-blue-700 transition font-semibold text-sm"
-                >
-                  🎯 Try Latur
-                </button>
-                <button
-                  onClick={() => {
-                    handleStateChange('Maharashtra')
-                    setTimeout(() => handleDistrictChange('Osmanabad'), 100)
-                  }}
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-lg hover:from-blue-600 hover:to-blue-700 transition font-semibold text-sm"
-                >
-                  🎯 Try Osmanabad
-                </button>
+                {['Nagpur', 'Latur', 'Osmanabad'].map(district => (
+                  <button
+                    key={district}
+                    onClick={() => {
+                      handleStateChange('Maharashtra')
+                      setTimeout(() => handleDistrictChange(district), 100)
+                    }}
+                    style={{
+                      background: 'rgba(255, 68, 68, 0.1)',
+                      border: '1px solid rgba(255, 68, 68, 0.3)',
+                      color: 'white',
+                      padding: '0.75rem 1rem',
+                      borderRadius: '0.75rem',
+                      fontWeight: 600,
+                      fontSize: '0.875rem',
+                      transition: 'all 0.3s',
+                      cursor: 'pointer'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.target.style.background = 'rgba(255, 68, 68, 0.2)'
+                      e.target.style.borderColor = '#ff4444'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.target.style.background = 'rgba(255, 68, 68, 0.1)'
+                      e.target.style.borderColor = 'rgba(255, 68, 68, 0.3)'
+                    }}
+                  >
+                    🎯 Try {district}
+                  </button>
+                ))}
               </div>
             </div>
           )}
 
           {/* District Info Card */}
           {districtData && (
-            <div className="mb-6 p-6 bg-blue-50 rounded-lg border-2 border-blue-200 animate-fadeIn">
+            <div style={{
+              marginBottom: '1.5rem',
+              padding: '1.5rem',
+              background: 'rgba(255, 68, 68, 0.1)',
+              border: '1px solid rgba(255, 68, 68, 0.3)',
+              borderRadius: '0.75rem'
+            }} className="animate-fadeIn">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-800">{selectedDistrict}</h3>
-                  <p className="text-gray-600">{selectedState}</p>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white' }}>
+                    {selectedDistrict}
+                  </h3>
+                  <p style={{ color: 'rgba(255,255,255,0.7)' }}>{selectedState}</p>
                 </div>
-                <MapPin size={32} className="text-blue-600" />
+                <MapPin size={32} style={{ color: '#ff4444' }} />
               </div>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-600">Normal Rainfall</p>
-                  <p className="font-semibold text-gray-800">{districtData.normal_rainfall}mm</p>
+                  <p style={{ color: 'rgba(255,255,255,0.6)' }}>Normal Rainfall</p>
+                  <p style={{ fontWeight: 600, color: 'white' }}>{districtData.normal_rainfall}mm</p>
                 </div>
                 <div>
-                  <p className="text-gray-600">Villages Available</p>
-                  <p className="font-semibold text-gray-800">
+                  <p style={{ color: 'rgba(255,255,255,0.6)' }}>Villages Available</p>
+                  <p style={{ fontWeight: 600, color: 'white' }}>
                     {districtData.village_count > 0 ? districtData.village_count : 'Will load from OSM'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-gray-600">Coordinates</p>
-                  <p className="font-semibold text-gray-800 text-xs">
+                  <p style={{ color: 'rgba(255,255,255,0.6)' }}>Coordinates</p>
+                  <p style={{ fontWeight: 600, color: 'white', fontSize: '0.75rem' }}>
                     {districtData.lat.toFixed(4)}°N, {districtData.lng.toFixed(4)}°E
                   </p>
                 </div>
@@ -209,7 +292,29 @@ function DistrictSelect() {
             <button
               onClick={handleEnterDashboard}
               disabled={loading || loadingVillages}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 rounded-lg font-bold text-lg flex items-center justify-center space-x-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{
+                width: '100%',
+                background: loading || loadingVillages ? 'rgba(255, 68, 68, 0.5)' : '#ff4444',
+                color: 'white',
+                padding: '1rem 1.5rem',
+                borderRadius: '0.75rem',
+                fontFamily: 'var(--font-body)',
+                fontWeight: 700,
+                fontSize: '1.125rem',
+                border: 'none',
+                cursor: loading || loadingVillages ? 'not-allowed' : 'pointer',
+                transition: 'all 0.3s',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem'
+              }}
+              onMouseEnter={(e) => {
+                if (!loading && !loadingVillages) e.target.style.background = '#cc0000'
+              }}
+              onMouseLeave={(e) => {
+                if (!loading && !loadingVillages) e.target.style.background = '#ff4444'
+              }}
             >
               {loadingVillages ? (
                 <>
@@ -234,10 +339,20 @@ function DistrictSelect() {
           <div className="mt-6 text-center">
             <button
               onClick={() => {
-                localStorage.removeItem('selectedDistrict')
+                clearDistrict()
                 navigate('/dashboard')
               }}
-              className="text-blue-600 hover:text-blue-800 font-semibold text-sm"
+              style={{
+                color: '#ff4444',
+                fontWeight: 600,
+                fontSize: '0.875rem',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'color 0.3s'
+              }}
+              onMouseEnter={(e) => e.target.style.color = '#ff6666'}
+              onMouseLeave={(e) => e.target.style.color = '#ff4444'}
             >
               View All India Overview →
             </button>
@@ -245,7 +360,7 @@ function DistrictSelect() {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-6 text-blue-100 text-sm">
+        <div className="text-center mt-6" style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem' }}>
           <p>Real data from IMD, CGWB, Census India & OpenStreetMap</p>
         </div>
       </div>

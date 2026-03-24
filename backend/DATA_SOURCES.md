@@ -1,4 +1,4 @@
-# Real Data Sources Used in JalRakshak
+# Real Data Sources Used in AQUASYNERGY
 
 ## Rainfall Data
 - **Source**: India Meteorological Department (IMD), Pune
@@ -32,7 +32,7 @@
 
 ## Data Authenticity
 
-All data used in JalRakshak is publicly available government data from official sources. The data has been used for educational and research purposes to demonstrate a real-world drought monitoring and water tanker management system.
+All data used in AQUASYNERGY is publicly available government data from official sources. The data has been used for educational and research purposes to demonstrate a real-world drought monitoring and water tanker management system.
 
 ### Key Statistics (2024):
 - **Osmanabad District**: 48.1% rainfall deficit (worst affected)
@@ -41,4 +41,4 @@ All data used in JalRakshak is publicly available government data from official 
 - **Groundwater Depletion**: 2-4 meters decline across Marathwada
 - **Villages Affected**: 15+ villages with 4-15 days without water
 
-This real data distinguishes JalRakshak from other projects using dummy/mock data.
+This real data distinguishes AQUASYNERGY from other projects using dummy/mock data.

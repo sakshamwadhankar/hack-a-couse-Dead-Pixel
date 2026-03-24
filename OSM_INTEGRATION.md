@@ -2,7 +2,7 @@
 
 ## 🎯 What's New
 
-JalRakshak now fetches **REAL village names and coordinates** from OpenStreetMap!
+AQUASYNERGY now fetches **REAL village names and coordinates** from OpenStreetMap!
 
 ### Before
 - ❌ Generated fake village names like "Nagpur Pura 1", "Nagpur Nagar 2"
@@ -165,19 +165,19 @@ When user clicks "Load Real Villages from OpenStreetMap":
 
 ### 1. Real Geography
 - Other projects: Fake names, random coordinates
-- JalRakshak: **Real villages you can visit!**
+- AQUASYNERGY: **Real villages you can visit!**
 
 ### 2. Verifiable Data
 - Other projects: Can't verify accuracy
-- JalRakshak: **Search any village on Google Maps - it exists!**
+- AQUASYNERGY: **Search any village on Google Maps - it exists!**
 
 ### 3. No API Costs
 - Other projects: Need paid APIs
-- JalRakshak: **100% free OpenStreetMap data**
+- AQUASYNERGY: **100% free OpenStreetMap data**
 
 ### 4. Community Data
 - Other projects: Static datasets
-- JalRakshak: **OSM updated daily by millions of contributors**
+- AQUASYNERGY: **OSM updated daily by millions of contributors**
 
 ---
 
@@ -227,7 +227,7 @@ When user clicks "Load Real Villages from OpenStreetMap":
 
 **For Judges:**
 
-1. "JalRakshak uses REAL village data from OpenStreetMap!"
+1. "AQUASYNERGY uses REAL village data from OpenStreetMap!"
 2. Select **Karnataka** → **Bangalore**
 3. Click "Load Real Villages from OpenStreetMap"
 4. Show loading: "Fetching from OSM..."
@@ -259,4 +259,4 @@ When user clicks "Load Real Villages from OpenStreetMap":
 
 ---
 
-**JalRakshak: Real villages, real data, real impact! 🗺️💧**
+**AQUASYNERGY: Real villages, real data, real impact! 🗺️💧**
